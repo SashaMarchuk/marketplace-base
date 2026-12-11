@@ -18,6 +18,7 @@ Write one Keep a Changelog entry under the right heading. Read-only.
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install changelog-entry@marketplace-base` |
 | Install (Codex) | `codex plugin add changelog-entry@marketplace-base` |
+| Install (other agents) | Copilot CLI: `copilot plugin install changelog-entry@marketplace-base`<br>Antigravity: `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/changelog-entry`<br>Gemini CLI: `gemini extensions install ./examples/plugins/changelog-entry` (from a clone)<br>Pi: `pi install git:github.com/SashaMarchuk/marketplace-base` (all plugins)<br>any Agent Skills agent: `npx skills add SashaMarchuk/marketplace-base` |
 
 ### Skills
 
@@ -40,6 +41,7 @@ Review a diff against a configurable, policy-lockable checklist. Read-only.
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install code-review@marketplace-base` |
 | Install (Codex) | `codex plugin add code-review@marketplace-base` |
+| Install (other agents) | Copilot CLI: `copilot plugin install code-review@marketplace-base`<br>Antigravity: `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/code-review`<br>Gemini CLI: `gemini extensions install ./examples/plugins/code-review` (from a clone)<br>Pi: `pi install git:github.com/SashaMarchuk/marketplace-base` (all plugins)<br>any Agent Skills agent: `npx skills add SashaMarchuk/marketplace-base` |
 
 ### Skills
 
@@ -81,6 +83,7 @@ Draft a Conventional Commits message from a described or staged change. Read-onl
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install commit-message@marketplace-base` |
 | Install (Codex) | `codex plugin add commit-message@marketplace-base` |
+| Install (other agents) | Copilot CLI: `copilot plugin install commit-message@marketplace-base`<br>Antigravity: `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/commit-message`<br>Gemini CLI: `gemini extensions install ./examples/plugins/commit-message` (from a clone)<br>Pi: `pi install git:github.com/SashaMarchuk/marketplace-base` (all plugins)<br>any Agent Skills agent: `npx skills add SashaMarchuk/marketplace-base` |
 
 ### Skills
 
@@ -103,6 +106,7 @@ Turn raw meeting notes into a structured template with configurable sections, la
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install meeting-notes@marketplace-base` |
 | Install (Codex) | `codex plugin add meeting-notes@marketplace-base` |
+| Install (other agents) | Copilot CLI: `copilot plugin install meeting-notes@marketplace-base`<br>Antigravity: `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/meeting-notes`<br>Gemini CLI: `gemini extensions install ./examples/plugins/meeting-notes` (from a clone)<br>Pi: `pi install git:github.com/SashaMarchuk/marketplace-base` (all plugins)<br>any Agent Skills agent: `npx skills add SashaMarchuk/marketplace-base` |
 
 ### Skills
 

@@ -1,6 +1,6 @@
 # Authoring plugins and skills
 
-A **skill** is a folder with a `SKILL.md` ([Agent Skills](https://agentskills.io/specification) format). A **plugin** packages one or more skills for Claude Code and Codex. Skills are the product; plugins are packaging.
+A **skill** is a folder with a `SKILL.md` ([Agent Skills](https://agentskills.io/specification) format). A **plugin** packages one or more skills for Claude Code, Codex and the other hosts in [hosts.md](hosts.md). Skills are the product; plugins are packaging.
 
 ## Plugin anatomy
 

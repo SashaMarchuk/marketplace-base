@@ -317,11 +317,15 @@ test('codex marketplace add + plugin add succeed in a temp CODEX_HOME', { skip: 
   const run = (args) => spawnSync('codex', args, { encoding: 'utf8', env, cwd: home });
   let r = run(['plugin', 'marketplace', 'add', root]);
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const p of ['alpha', 'beta', 'ex-a']) {
+  for (const p of ['beta', 'ex-a']) {
     r = run(['plugin', 'add', `${p}@acme`]);
     assert.equal(r.status, 0, `${p}: ${r.stdout}${r.stderr}`);
   }
-  assert.ok(fs.existsSync(path.join(home, 'plugins', 'cache', 'acme', 'alpha', version(root, 'plugins/alpha'), 'skills', 'alpha-one', '_mb', 'kit.json')));
+  // alpha has codex.policy.installation NOT_AVAILABLE: Codex 0.171+ refuses it (0.164 did not).
+  r = run(['plugin', 'add', 'alpha@acme']);
+  assert.notEqual(r.status, 0, 'alpha is NOT_AVAILABLE on Codex');
+  assert.match(r.stdout + r.stderr, /not available for install/);
+  assert.ok(fs.existsSync(path.join(home, 'plugins', 'cache', 'acme', 'ex-a', version(root, 'examples/plugins/ex-a'), 'skills')));
 });
 
 test('gen prints counts by default, per-file lines with --verbose, and names plugin dirs it skips', async () => {
@@ -335,4 +339,51 @@ test('gen prints counts by default, per-file lines with --verbose, and names plu
   fs.rmSync(fromPosix(root, 'docs/catalog.md'));
   const v = await mb(root, ['gen', '--verbose']);
   assert.match(v.out, /^wrote {3}docs\/catalog\.md$/m);
+});
+
+test('extra hosts: Gemini and Antigravity manifests mirror the shared manifest; Pi lists included skills', async () => {
+  const root = tmpRepo();
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  for (const d of ['plugins/alpha', 'plugins/beta', 'examples/plugins/ex-a']) {
+    const m = readJ(root, `${d}/.claude-plugin/plugin.json`);
+    assert.deepEqual(readJ(root, `${d}/.antigravity-plugin/plugin.json`), m, d);
+    assert.deepEqual(readJ(root, `${d}/gemini-extension.json`), { description: m.description, name: m.name, version: m.version }, d);
+  }
+  const pkg = readJ(root, 'package.json');
+  assert.ok(pkg.keywords.includes('pi-package'));
+  assert.equal(pkg.private, true);
+  // only included plugins, each as its skills folder; ex-b is not included in the fixture
+  assert.ok(pkg.pi.skills.every((s) => /^\.\/(examples\/)?plugins\/[^/]+\/skills$/.test(s)));
+  assert.ok(!pkg.pi.skills.includes('./examples/plugins/ex-b/skills'));
+});
+
+test('a package.json gen did not write is never overwritten: gen and CHK-10 report it', async () => {
+  const root = tmpRepo();
+  const own = '{ "name": "mine", "scripts": { "test": "x" } }\n';
+  fs.writeFileSync(fromPosix(root, 'package.json'), own);
+  const r = await mb(root, ['gen']);
+  assert.equal(r.code, 1);
+  assert.match(r.err, /package\.json: exists and was not written by mb gen.*"pi": false/);
+  assert.equal(fs.readFileSync(fromPosix(root, 'package.json'), 'utf8'), own);
+  const results = await chk10.run({ root });
+  assert.ok(results.some((x) => x.path === 'package.json' && /"pi": false/.test(x.fix)));
+});
+
+test('hosts switched off: gen deletes their files, and a foreign package.json is then fine', async () => {
+  const root = tmpRepo();
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  const cfgRel = 'marketplace.config.json';
+  const cfg = readJ(root, cfgRel);
+  cfg.hosts = { antigravity: false, gemini: false, pi: false };
+  fs.writeFileSync(fromPosix(root, cfgRel), JSON.stringify(cfg, null, 2) + '\n');
+  const r = await mb(root, ['gen', '--verbose']);
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /^removed package\.json$/m);
+  for (const d of ['plugins/alpha', 'examples/plugins/ex-a']) {
+    assert.equal(fs.existsSync(fromPosix(root, `${d}/gemini-extension.json`)), false, d);
+    assert.equal(fs.existsSync(fromPosix(root, `${d}/.antigravity-plugin`)), false, d);
+  }
+  assert.doesNotMatch(read(root, 'README.md').toString('utf8'), /agy plugin install|gemini skills install|pi install/);
+  fs.writeFileSync(fromPosix(root, 'package.json'), '{ "name": "mine" }\n');
+  assert.equal((await mb(root, ['gen', '--check'])).code, 0);
 });

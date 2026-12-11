@@ -16,6 +16,8 @@ const OWNERSHIP_LITERAL = `{
   "G": ["plugins/*/.claude-plugin/plugin.json", "plugins/*/.codex-plugin/plugin.json", "plugins/*/skills/*/_mb/**",
         "examples/plugins/*/.claude-plugin/plugin.json", "examples/plugins/*/.codex-plugin/plugin.json",
         "examples/plugins/*/skills/*/_mb/**", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
+        "plugins/*/gemini-extension.json", "plugins/*/.antigravity-plugin/plugin.json",
+        "examples/plugins/*/gemini-extension.json", "examples/plugins/*/.antigravity-plugin/plugin.json", "package.json",
         "docs/catalog.md", "docs/base/rules.md"],
   "M": [".mb-lock.json"],
   "E": ["examples/plugins/**"],

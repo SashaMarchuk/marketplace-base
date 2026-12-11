@@ -6,6 +6,23 @@ A release that renames, moves or reclassifies a path you own, or changes an S fi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
+### Added
+
+- Any agent: `mb gen` also writes `gemini-extension.json` and `.antigravity-plugin/plugin.json` per plugin, and a root `package.json` that makes the marketplace a Pi package. All come from `plugin.src.json`; `mb gen --check` and CHK-10 catch drift.
+- `hosts` in `marketplace.config.json` (`antigravity`, `gemini`, `pi`; on by default). A host switched off loses its generated files.
+- README and catalog install text for Copilot CLI, Antigravity, Gemini CLI, Pi and any Agent Skills reader (`npx skills add`).
+- `docs/base/hosts.md`: what was verified on each agent CLI, with versions.
+
+### Migration
+
+- After `./mb base-update`, run `./mb gen` and commit the new files. If your repo already has a `package.json`, gen leaves it alone and says so: add a `pi` key yourself or set `"hosts": { "pi": false }`.
+
+### Fixed
+
+- The Codex host test expects Codex 0.171+ to refuse a `NOT_AVAILABLE` plugin.
+
 ## [0.1.1] - 2026-11-14
 
 ### Fixed

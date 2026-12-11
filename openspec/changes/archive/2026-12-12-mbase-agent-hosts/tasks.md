@@ -1,0 +1,5 @@
+- [x] Generate Gemini and Antigravity manifests per plugin
+- [x] Generate the Pi root package.json with the ownership guard
+- [x] Add the `hosts` switch and stale cleanup
+- [x] Install text for every host in README and catalog
+- [x] Tests, goldens, hosts.md, CHANGELOG

@@ -12,9 +12,35 @@ codex plugin marketplace add acme/skills
 codex plugin add beta@acme
 ```
 
-**Plain skills folder** (from a clone of this repo)
+**GitHub Copilot CLI (reads the Claude Code marketplace)**
 
 ```sh
-./mb export skills ~/.agents/skills    # Codex
-./mb export skills ~/.claude/skills    # Claude Code
+copilot plugin marketplace add acme/skills
+copilot plugin install alpha@acme
+```
+
+**Antigravity**
+
+```sh
+agy plugin install https://github.com/acme/skills/tree/main/plugins/alpha
+```
+
+**Gemini CLI**
+
+```sh
+gemini skills install https://github.com/acme/skills --path plugins/alpha/skills/alpha-one
+# or, from a clone, the whole plugin as an extension: gemini extensions install ./plugins/alpha
+```
+
+**Pi (every skill of the marketplace)**
+
+```sh
+pi install git:github.com/acme/skills
+```
+
+**Any other agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, ...)**
+
+```sh
+npx skills add acme/skills --skill alpha-one
+# or, from a clone: ./mb export skills ~/.agents/skills   (~/.claude/skills for Claude Code)
 ```

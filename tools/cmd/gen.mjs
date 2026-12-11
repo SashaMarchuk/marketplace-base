@@ -10,7 +10,7 @@ export const options = { check: { type: 'boolean' }, verbose: { type: 'boolean' 
 export async function run(argv, ctx) {
   if (ctx.args.positionals.length) throw ctx.usageError('gen takes no arguments');
   const result = await build(ctx.root);
-  for (const p of result.problems) ctx.stderr(`mb gen: ${p.path}: ${p.message} (restore markers from tools/templates)\n`);
+  for (const p of result.problems) ctx.stderr(`mb gen: ${p.path}: ${p.message} (${p.hint ?? 'restore markers from tools/templates'})\n`);
   // A plugin dir without plugin.src.json gets nothing generated; say so instead of skipping silently.
   for (const dir of result.skipped ?? []) {
     ctx.stderr(`mb gen: skipped ${dir}: no plugin.src.json (write it: "name", "version", "description"; see tools/schemas/plugin-src.schema.json)\n`);

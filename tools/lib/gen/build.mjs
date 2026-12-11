@@ -5,8 +5,9 @@
 //               marker bodies gen owns (README.md, USAGE.md, AGENTS.md, .gitignore, SKILL.md)
 //     stale:    sorted POSIX rels of existing files under some skills/<s>/_mb/ that gen no longer
 //               produces (removed kit files, deleted team files, a plugin that stopped being
-//               configurable); gen deletes them
-//     problems: [{ path, message }]  marker files gen could not fill (left untouched)
+//               configurable), and a generated package.json once hosts.pi is false; gen deletes them
+//     problems: [{ path, message, hint? }]  files gen could not write (left untouched): marker
+//               files it could not fill, a package.json it does not own
 //     skipped:  plugin dirs without plugin.src.json (nothing is generated for them)
 //   diff(root, result) -> [{ path, kind: 'changed'|'missing'|'stale' }]   sorted by path
 //   apply(root, result) -> { written: [rel], removed: [rel] }            writes only what differs
@@ -25,6 +26,7 @@ import { marketplaceFiles } from './marketplaces.mjs';
 import { catalogBody, installBody, catalogDoc } from './catalog.mjs';
 import { skillMdText, fillMarkers, gitignoreBody, configLocationsBody, agentsBody } from './markers.mjs';
 import { loadRules, rulesDoc } from './docs-rules.mjs';
+import { hostOn, piPackage, isGeneratedPackageJson } from './hosts.mjs';
 
 const json = (v) => Buffer.from(canonicalPretty(v));
 const byPath = (a, b) => compareCodePoints(a, b);
@@ -56,6 +58,21 @@ export async function build(root) {
   }
 
   for (const m of marketplaceFiles(repo)) files.set(m.rel, json(m.value));
+
+  // Pi: the root package.json, only when gen owns it (absent, or written by gen before).
+  const stale = [];
+  const pkgAbs = fromPosix(root, 'package.json');
+  const pkgOurs = !isFile(pkgAbs) || isGeneratedPackageJson(readBytes(pkgAbs));
+  if (hostOn(repo, 'pi')) {
+    if (pkgOurs) files.set('package.json', json(piPackage(repo)));
+    else problems.push({ path: 'package.json', message: 'exists and was not written by mb gen, so the Pi package manifest was not generated', hint: 'add the "pi" key yourself (docs/base/hosts.md), or set "hosts": { "pi": false } in marketplace.config.json' });
+  } else if (isFile(pkgAbs) && pkgOurs) stale.push('package.json');
+  // A host switched off leaves its per-plugin manifests behind: gen deletes them.
+  for (const p of repo.plugins) {
+    for (const [host, rel] of [['gemini', `${p.dir}/gemini-extension.json`], ['antigravity', `${p.dir}/.antigravity-plugin/plugin.json`]]) {
+      if (!hostOn(repo, host) && isFile(fromPosix(root, rel))) stale.push(rel);
+    }
+  }
   files.set('docs/catalog.md', Buffer.from(catalogDoc(repo, versions)));
   files.set('docs/base/rules.md', Buffer.from(rulesDoc(await loadRules(fromPosix(root, 'tools/lib/rules')))));
 
@@ -75,7 +92,6 @@ export async function build(root) {
   }
 
   // Stale files under every skills/<s>/_mb/ of every plugin dir.
-  const stale = [];
   for (const p of repo.plugins) {
     for (const rel of walk(fromPosix(root, `${p.dir}/skills`))) {
       if (!/^[^/]+\/_mb\//.test(rel)) continue;
@@ -101,6 +117,15 @@ export function diff(root, result) {
 /** Remove now-empty directories from the parent of `rel` up to (and including) its `_mb` dir. */
 function pruneEmpty(root, rel) {
   let dir = path.posix.dirname(rel);
+  if (dir.endsWith('/.antigravity-plugin')) {
+    try {
+      const abs = fromPosix(root, dir);
+      if (fs.readdirSync(abs).length === 0) fs.rmdirSync(abs);
+    } catch {
+      // nothing to prune
+    }
+    return;
+  }
   while (/\/_mb(\/|$)/.test(dir)) {
     try {
       const abs = fromPosix(root, dir);

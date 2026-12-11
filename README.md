@@ -1,9 +1,9 @@
 # marketplace-base
 
-A base repo for building your own **agent-skill marketplace** that works in **Claude Code**, in **Codex**, and as a plain skills folder.
+A base repo for building your own **agent-skill marketplace** that works in **any coding agent**: Claude Code, Codex, Copilot CLI, Antigravity, Gemini CLI, Pi, OpenCode, Cursor and every other agent that reads [Agent Skills](https://agentskills.io).
 
 - **Skills are the product.** You write `SKILL.md` files ([Agent Skills](https://agentskills.io) format). The `mb` tool generates every host manifest and marketplace file and checks it for drift.
-- **One repo, both hosts.** The same plugin tree installs in Claude Code and in Codex. Examples are tested on both.
+- **One repo, every agent.** The same plugin tree installs in Claude Code and Codex (tested on both), and in Copilot CLI, Antigravity, Gemini CLI and Pi through manifests `mb` generates. Any other agent that reads `.agents/skills` gets the skills through `npx skills add`. What is verified where: [hosts.md](docs/base/hosts.md).
 - **Layered config.** Org, team, project and personal settings merge in a fixed, tested order, with policy that fails closed.
 - **Derive and keep updating.** Create your own marketplace from this base, then pull later base releases with `./mb base-update`. Your files are never merged over.
 - **Zero dependencies.** `mb` needs only Node.js 20 or later and git.
@@ -27,11 +27,37 @@ codex plugin marketplace add SashaMarchuk/marketplace-base
 codex plugin add changelog-entry@marketplace-base
 ```
 
-**Plain skills folder** (from a clone of this repo)
+**GitHub Copilot CLI (reads the Claude Code marketplace)**
 
 ```sh
-./mb export skills ~/.agents/skills    # Codex
-./mb export skills ~/.claude/skills    # Claude Code
+copilot plugin marketplace add SashaMarchuk/marketplace-base
+copilot plugin install changelog-entry@marketplace-base
+```
+
+**Antigravity**
+
+```sh
+agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/changelog-entry
+```
+
+**Gemini CLI**
+
+```sh
+gemini skills install https://github.com/SashaMarchuk/marketplace-base --path examples/plugins/changelog-entry/skills/changelog-entry
+# or, from a clone, the whole plugin as an extension: gemini extensions install ./examples/plugins/changelog-entry
+```
+
+**Pi (every skill of the marketplace)**
+
+```sh
+pi install git:github.com/SashaMarchuk/marketplace-base
+```
+
+**Any other agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, ...)**
+
+```sh
+npx skills add SashaMarchuk/marketplace-base --skill changelog-entry
+# or, from a clone: ./mb export skills ~/.agents/skills   (~/.claude/skills for Claude Code)
 ```
 <!-- mb:install:end -->
 
@@ -83,7 +109,7 @@ Moving an existing marketplace onto the base? See [docs/base/migrating.md](docs/
 | Derive a marketplace and pull updates | [docs/base/derive-update.md](docs/base/derive-update.md) |
 | Move an existing marketplace onto the base | [docs/base/migrating.md](docs/base/migrating.md) |
 | Set up GitHub on a free or paid plan | [docs/base/github.md](docs/base/github.md) |
-| Check what each host is verified to support | [docs/base/hosts.md](docs/base/hosts.md) |
+| Check what each agent is verified to support, or turn a host off | [docs/base/hosts.md](docs/base/hosts.md) |
 | See every `mb check` rule | [docs/base/rules.md](docs/base/rules.md) |
 | Report a vulnerability | [SECURITY.md](SECURITY.md) |
 | Work in this repo as an AI agent | [AGENTS.md](AGENTS.md) |

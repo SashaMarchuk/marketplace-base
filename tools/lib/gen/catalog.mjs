@@ -8,6 +8,7 @@
 
 import { parse, canonicalPretty } from '../../kit/json.mjs';
 import { category, codexPolicy } from './marketplaces.mjs';
+import { hostOn } from './hosts.mjs';
 import { globMatch } from '../policy/decide.mjs';
 
 const cell = (s) => String(s).replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
@@ -66,34 +67,51 @@ export function repoRef(repo) {
 
 /**
  * README `install`: the example plugin is the first included plugin by name (`<plugin>` if none);
- * the Codex example is the first plugin Codex can install.
+ * the Codex example is the first plugin Codex can install. Extra hosts appear only when on.
  */
 export function installBody(repo) {
   const r = repoRef(repo), m = repo.mkt;
-  const p = repo.included[0]?.name ?? '<plugin>';
+  const first = repo.included[0];
+  const p = first?.name ?? '<plugin>';
+  const dir = first?.dir ?? 'plugins/<plugin>';
+  const skill = first?.skills[0]?.name ?? '<skill>';
   const cp = repo.included.length ? repo.included.find((x) => codexInstallable(x, repo))?.name : '<plugin>';
-  return [
-    '**Claude Code**',
-    '',
-    '```sh',
-    `claude plugin marketplace add ${r}`,
-    `claude plugin install ${p}@${m}`,
-    '```',
-    '',
-    '**Codex**',
-    '',
-    '```sh',
-    `codex plugin marketplace add ${r}`,
-    cp ? `codex plugin add ${cp}@${m}` : '# no plugin of this marketplace is available on Codex (Claude Code only)',
-    '```',
-    '',
-    '**Plain skills folder** (from a clone of this repo)',
-    '',
-    '```sh',
-    './mb export skills ~/.agents/skills    # Codex',
-    './mb export skills ~/.claude/skills    # Claude Code',
-    '```',
-  ].join('\n') + '\n';
+  const block = (title, lines) => [`**${title}**`, '', '```sh', ...lines, '```', ''];
+  const out = [
+    ...block('Claude Code', [`claude plugin marketplace add ${r}`, `claude plugin install ${p}@${m}`]),
+    ...block('Codex', [
+      `codex plugin marketplace add ${r}`,
+      cp ? `codex plugin add ${cp}@${m}` : '# no plugin of this marketplace is available on Codex (Claude Code only)',
+    ]),
+    ...block('GitHub Copilot CLI (reads the Claude Code marketplace)', [`copilot plugin marketplace add ${r}`, `copilot plugin install ${p}@${m}`]),
+  ];
+  if (hostOn(repo, 'antigravity')) out.push(...block('Antigravity', [`agy plugin install https://github.com/${r}/tree/main/${dir}`]));
+  if (hostOn(repo, 'gemini')) {
+    out.push(...block('Gemini CLI', [
+      `gemini skills install https://github.com/${r} --path ${dir}/skills/${skill}`,
+      `# or, from a clone, the whole plugin as an extension: gemini extensions install ./${dir}`,
+    ]));
+  }
+  if (hostOn(repo, 'pi')) out.push(...block('Pi (every skill of the marketplace)', [`pi install git:github.com/${r}`]));
+  out.push(
+    ...block('Any other agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, ...)', [
+      `npx skills add ${r} --skill ${skill}`,
+      '# or, from a clone: ./mb export skills ~/.agents/skills   (~/.claude/skills for Claude Code)',
+    ]),
+  );
+  out.pop();
+  return out.join('\n') + '\n';
+}
+
+/** The catalog's "other agents" cell: Copilot always, the extra hosts that are on, then Agent Skills. */
+function hostsCell(p, repo) {
+  const r = repoRef(repo);
+  const parts = [`Copilot CLI: ${code(`copilot plugin install ${p.name}@${repo.mkt}`)}`];
+  if (hostOn(repo, 'antigravity')) parts.push(`Antigravity: ${code(`agy plugin install https://github.com/${r}/tree/main/${p.dir}`)}`);
+  if (hostOn(repo, 'gemini')) parts.push(`Gemini CLI: ${code(`gemini extensions install ./${p.dir}`)} (from a clone)`);
+  if (hostOn(repo, 'pi')) parts.push(`Pi: ${code(`pi install git:github.com/${r}`)} (all plugins)`);
+  parts.push(`any Agent Skills agent: ${code(`npx skills add ${r}`)}`);
+  return parts.join('<br>');
 }
 
 /** docs/catalog.md (G): per-plugin detail. versions = Map<name, generated version>. */
@@ -123,6 +141,7 @@ export function catalogDoc(repo, versions) {
       `| Org policy | ${policyStatus(repo, p.name)} |`,
       `| Install (Claude Code) | ${code(`claude plugin install ${p.name}@${repo.mkt}`)} |`,
       `| Install (Codex) | ${codexInstallable(p, repo) ? code(`codex plugin add ${p.name}@${repo.mkt}`) : 'not available (Claude Code only)'} |`,
+      `| Install (other agents) | ${hostsCell(p, repo)} |`,
       '',
       '### Skills',
       '',

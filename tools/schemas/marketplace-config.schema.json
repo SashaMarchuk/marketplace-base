@@ -66,6 +66,15 @@
         }
       }
     },
+    "hosts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "antigravity": { "type": "boolean" },
+        "gemini": { "type": "boolean" },
+        "pi": { "type": "boolean" }
+      }
+    },
     "base": {
       "type": "object",
       "additionalProperties": false,
