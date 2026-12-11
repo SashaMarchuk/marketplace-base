@@ -6,6 +6,13 @@ A release that renames, moves or reclassifies a path you own, or changes an S fi
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+### Fixed
+
+- The `USAGE.md` seed lists Copilot CLI, Antigravity, Gemini CLI, Pi and `npx skills add`, so a new marketplace documents them too (0.2.0 changed only the base's own `USAGE.md`).
+- The Pi `package.json` leaves out included plugins that have no skills.
+
 ## [0.2.0] - 2026-12-12
 
 ### Added
