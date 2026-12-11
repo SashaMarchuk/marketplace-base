@@ -12,7 +12,12 @@ Add the marketplace once, then install the plugins you want (replace `<p>` with 
 | Codex | `codex plugin marketplace add SashaMarchuk/marketplace-base` | `codex plugin add <p>@marketplace-base` |
 | Claude Code, from a local clone | `claude plugin marketplace add <path-to-clone>` | `claude plugin install <p>@marketplace-base` |
 | Codex, from a local clone | `codex plugin marketplace add <path-to-clone>` | `codex plugin add <p>@marketplace-base` |
-| Plain skills folder | clone the repo | `./mb export skills ~/.agents/skills` (Codex) or `~/.claude/skills` (Claude Code) |
+| GitHub Copilot CLI | `copilot plugin marketplace add SashaMarchuk/marketplace-base` | `copilot plugin install <p>@marketplace-base` |
+| Antigravity | - | `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/<plugin dir>` |
+| Gemini CLI | - | `gemini skills install https://github.com/SashaMarchuk/marketplace-base --path <plugin dir>/skills/<s>`, or `gemini extensions install <clone>/<plugin dir>` |
+| Pi | - | `pi install git:github.com/SashaMarchuk/marketplace-base` (every skill) |
+| Any agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, Kiro, ...) | - | `npx skills add SashaMarchuk/marketplace-base --skill <s>` |
+| Plain skills folder | clone the repo | `./mb export skills ~/.agents/skills` (most agents) or `~/.claude/skills` (Claude Code) |
 
 A marketplace added from a local clone is read live from that folder: editing, switching branches in, or deleting the clone changes or breaks what is installed. Use the `owner/repo` form for a stable install.
 

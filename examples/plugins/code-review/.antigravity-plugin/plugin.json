@@ -1,0 +1,14 @@
+{
+  "author": {
+    "name": "marketplace-base contributors"
+  },
+  "description": "Review a diff against a configurable, policy-lockable checklist. Read-only.",
+  "keywords": [
+    "review",
+    "quality",
+    "checklist"
+  ],
+  "license": "MIT",
+  "name": "code-review",
+  "version": "0.1.1+mb.038911c5"
+}

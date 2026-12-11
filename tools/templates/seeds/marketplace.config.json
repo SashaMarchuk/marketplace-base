@@ -25,7 +25,7 @@
       "project-local"
     ]
   },
-  "description": "{{displayName}}: agent skills for Claude Code and Codex.",
+  "description": "{{displayName}}: agent skills for Claude Code, Codex and other agents.",
   "displayName": "{{displayName}}",
   "distribution": {
     "repo": "{{repo}}",

@@ -23,6 +23,6 @@ export async function run(rctx) {
   }
   return [
     ...diff(rctx.root, result).map((d) => ({ path: d.path, message: MESSAGE[d.kind] })),
-    ...result.problems.map((p) => ({ path: p.path, message: p.message, fix: 'restore markers from tools/templates' })),
+    ...result.problems.map((p) => ({ path: p.path, message: p.message, fix: p.hint ?? 'restore markers from tools/templates' })),
   ];
 }

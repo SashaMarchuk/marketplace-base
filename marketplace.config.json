@@ -27,7 +27,7 @@
       "project-local"
     ]
   },
-  "description": "A base for agent-skill marketplaces that work in Claude Code and Codex.",
+  "description": "A base for agent-skill marketplaces that work in Claude Code, Codex and any agent that reads Agent Skills.",
   "displayName": "Marketplace Base",
   "distribution": {
     "repo": "SashaMarchuk/marketplace-base",

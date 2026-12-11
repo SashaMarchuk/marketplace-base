@@ -18,6 +18,7 @@ Alpha plugin. Has two configurable skills.
 | Org policy | required |
 | Install (Claude Code) | `claude plugin install alpha@acme` |
 | Install (Codex) | not available (Claude Code only) |
+| Install (other agents) | Copilot CLI: `copilot plugin install alpha@acme`<br>Antigravity: `agy plugin install https://github.com/acme/skills/tree/main/plugins/alpha`<br>Gemini CLI: `gemini extensions install ./plugins/alpha` (from a clone)<br>Pi: `pi install git:github.com/acme/skills` (all plugins)<br>any Agent Skills agent: `npx skills add acme/skills` |
 
 ### Skills
 
@@ -54,6 +55,7 @@ Beta plugin with only required fields.
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install beta@acme` |
 | Install (Codex) | `codex plugin add beta@acme` |
+| Install (other agents) | Copilot CLI: `copilot plugin install beta@acme`<br>Antigravity: `agy plugin install https://github.com/acme/skills/tree/main/plugins/beta`<br>Gemini CLI: `gemini extensions install ./plugins/beta` (from a clone)<br>Pi: `pi install git:github.com/acme/skills` (all plugins)<br>any Agent Skills agent: `npx skills add acme/skills` |
 
 ### Skills
 
@@ -76,6 +78,7 @@ Example A. Configurable example.
 | Org policy | - |
 | Install (Claude Code) | `claude plugin install ex-a@acme` |
 | Install (Codex) | `codex plugin add ex-a@acme` |
+| Install (other agents) | Copilot CLI: `copilot plugin install ex-a@acme`<br>Antigravity: `agy plugin install https://github.com/acme/skills/tree/main/examples/plugins/ex-a`<br>Gemini CLI: `gemini extensions install ./examples/plugins/ex-a` (from a clone)<br>Pi: `pi install git:github.com/acme/skills` (all plugins)<br>any Agent Skills agent: `npx skills add acme/skills` |
 
 ### Skills
 
@@ -106,6 +109,7 @@ Legacy notes plugin! Blocked by org policy.
 | Org policy | blocked |
 | Install (Claude Code) | `claude plugin install legacy-notes@acme` |
 | Install (Codex) | `codex plugin add legacy-notes@acme` |
+| Install (other agents) | Copilot CLI: `copilot plugin install legacy-notes@acme`<br>Antigravity: `agy plugin install https://github.com/acme/skills/tree/main/plugins/legacy-notes`<br>Gemini CLI: `gemini extensions install ./plugins/legacy-notes` (from a clone)<br>Pi: `pi install git:github.com/acme/skills` (all plugins)<br>any Agent Skills agent: `npx skills add acme/skills` |
 
 ### Skills
 

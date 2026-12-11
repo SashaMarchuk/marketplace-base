@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  marketplace-base: a base repo for agent-skill marketplaces that work in Claude Code and Codex.
+  marketplace-base: a base repo for agent-skill marketplaces that work in Claude Code, Codex and any agent that reads Agent Skills.
   Requirement IDs: `### Requirement: MB-<CAP>-NNN Title` for base capabilities (openspec/specs/mb-*/).
   A derived marketplace uses its own prefix (not MB-) for its own capabilities.
   IDs are never reused; a new ID is the highest number used in that capability + 1.
