@@ -1,0 +1,1 @@
+- [x] Filter plugins without skills from pi.skills

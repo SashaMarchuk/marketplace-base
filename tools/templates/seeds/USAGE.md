@@ -12,7 +12,10 @@ Add the marketplace once, then install the plugins you want (replace `<p>` with 
 | Codex | `codex plugin marketplace add {{repo}}` | `codex plugin add <p>@{{mkt}}` |
 | Claude Code, from a local clone | `claude plugin marketplace add <path-to-clone>` | `claude plugin install <p>@{{mkt}}` |
 | Codex, from a local clone | `codex plugin marketplace add <path-to-clone>` | `codex plugin add <p>@{{mkt}}` |
-| Plain skills folder | clone the repo | `./mb export skills ~/.agents/skills` (Codex) or `~/.claude/skills` (Claude Code) |
+| GitHub Copilot CLI | `copilot plugin marketplace add {{repo}}` | `copilot plugin install <p>@{{mkt}}` |
+| Antigravity, Gemini CLI, Pi | - | the commands in the install block of [README.md](README.md) |
+| Any agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, Kiro, ...) | - | `npx skills add {{repo}} --skill <s>` |
+| Plain skills folder | clone the repo | `./mb export skills ~/.agents/skills` (most agents) or `~/.claude/skills` (Claude Code) |
 
 A marketplace added from a local clone is read live from that folder: editing, switching branches in, or deleting the clone changes or breaks what is installed. Use the `owner/repo` form for a stable install.
 

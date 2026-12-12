@@ -387,3 +387,12 @@ test('hosts switched off: gen deletes their files, and a foreign package.json is
   fs.writeFileSync(fromPosix(root, 'package.json'), '{ "name": "mine" }\n');
   assert.equal((await mb(root, ['gen', '--check'])).code, 0);
 });
+
+test('Pi package skips an included plugin that has no skills', async () => {
+  const root = tmpRepo();
+  fs.mkdirSync(fromPosix(root, 'plugins/cmds-only/commands'), { recursive: true });
+  fs.writeFileSync(fromPosix(root, 'plugins/cmds-only/commands/hi.md'), '---\ndescription: hi\n---\nSay hi\n');
+  fs.writeFileSync(fromPosix(root, 'plugins/cmds-only/plugin.src.json'), '{"name":"cmds-only","version":"0.1.0","description":"Only a command."}\n');
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  assert.ok(!readJ(root, 'package.json').pi.skills.includes('./plugins/cmds-only/skills'));
+});

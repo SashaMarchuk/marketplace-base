@@ -29,14 +29,14 @@ export function hostManifestFiles(plugin, repo, manifest) {
   return out;
 }
 
-/** The root package.json value for Pi: one package that loads the skills of every included plugin. */
+/** The root package.json value for Pi: one package that loads the skills of every included plugin that has skills. */
 export function piPackage(repo) {
   return {
     '//': PI_MARK,
     description: repo.config.description,
     keywords: ['pi-package'],
     name: repo.mkt,
-    pi: { skills: repo.included.map((p) => `./${p.dir}/skills`) },
+    pi: { skills: repo.included.filter((p) => p.skills.length).map((p) => `./${p.dir}/skills`) },
     private: true,
   };
 }
