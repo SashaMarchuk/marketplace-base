@@ -26,3 +26,10 @@ test('CHK-08 fails on a symlink', { skip: process.platform === 'win32' }, async 
   assert.equal(r.length, 1);
   assert.equal(r[0].fix, 'copy the file into the plugin');
 });
+
+test('CHK-08 skips a line marked mb-allow-escape with a reason; a bare marker does not count', async () => {
+  let root = makeRepo({ 'plugins/demo/tests/t.sh': 'p="../../tmp/evil"  # mb-allow-escape: traversal fixture\n' });
+  assert.deepEqual(await runRule('CHK-08', root), []);
+  root = makeRepo({ 'plugins/demo/tests/t.sh': 'p="../../tmp/evil"  # mb-allow-escape:\n' });
+  assert.equal(errors(await runRule('CHK-08', root)).length, 1);
+});
