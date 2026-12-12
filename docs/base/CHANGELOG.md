@@ -6,6 +6,13 @@ A release that renames, moves or reclassifies a path you own, or changes an S fi
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
+### Added
+
+- `displayName` and `dependencies` in `plugin.src.json`. They go only into `.claude-plugin/plugin.json`, so a migrated marketplace keeps a plugin's title and the plugins Claude Code installs with it. CHK-03 rejects a dependency that is not a plugin of the marketplace.
+- CHK-08: a line containing `mb-allow-escape: <reason>` is exempt, like `mb-allow-leak` in CHK-20, for path-traversal test fixtures and changelog examples.
+
 ## [0.2.1] - 2026-12-12
 
 ### Fixed

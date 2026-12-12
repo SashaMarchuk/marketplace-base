@@ -1,6 +1,6 @@
 // CHK-03: plugin.src.json matches its schema; name == dir; names unique across plugins/ and the
-// included examples. Also warns on a codex authentication other than
-// ON_INSTALL (the only verified value).
+// included examples. Each `dependencies` entry names another plugin of this marketplace. Also warns
+// on a codex authentication other than ON_INSTALL (the only verified value).
 import { parse } from '../../kit/json.mjs';
 import { validate, loadSchema } from '../schema-lite.mjs';
 
@@ -32,6 +32,10 @@ export function run(rctx) {
     const auth = src?.codex?.policy?.authentication;
     if (typeof auth === 'string' && auth !== 'ON_INSTALL') {
       out.push({ path: rel, severity: 'warning', message: `codex.policy.authentication "${auth}" is unverified; only ON_INSTALL is verified`, fix: 'use ON_INSTALL unless the host documents the value' });
+    }
+    for (const d of Array.isArray(src?.dependencies) ? src.dependencies : []) {
+      if (d === p.name) out.push({ path: rel, message: `dependencies: "${d}" is the plugin itself` });
+      else if (!rctx.allPlugins.some((q) => q.name === d)) out.push({ path: rel, message: `dependencies: "${d}" is not a plugin of this marketplace`, fix: 'name a plugin in plugins/ or an included example' });
     }
     const clash = rctx.allPlugins.filter((q) => q.name === p.name && q.dir !== p.dir);
     for (const q of clash) out.push({ path: rel, message: `plugin name "${p.name}" is also used by ${q.dir}` });

@@ -12,7 +12,7 @@ W = warning, I = info. Rules marked "slow" are skipped by `./mb check --fast`.
 | CHK-05 | Skill names unique across the marketplace (flat export) | E | `rename skill` |
 | CHK-06 | SKILL.md <= 500 lines; every relative markdown link target, and every backticked path starting with `scripts/`, `references/` or `assets/`, exists inside the skill dir | E | `too long: move detail to references/; missing target: create it or fix the path` |
 | CHK-07 | No host variables or absolute home paths under `skills/`: `${CLAUDE_PLUGIN_ROOT}`, `${CLAUDE_PLUGIN_DATA}`, `${PLUGIN_ROOT}`, `$CODEX_HOME`, `/Users/`, `/home/<x>/`, `C:\Users\` | E | use `<skill-dir>/…` |
-| CHK-08 | No symlinks; no `../` escapes from a plugin dir | E | `copy the file into the plugin` |
+| CHK-08 | No symlinks; no `../` escapes from a plugin dir (a line with `mb-allow-escape: <reason>` is exempt) | E | `copy the file into the plugin` |
 | CHK-09 | Host-specific components (`commands/`, `agents/`, `hooks/`, `.mcp.json`, `mcp.json`, `bin/`): W (E in examples) | W | `skills are the portable unit` |
 | CHK-10 | `gen --check` clean, including vendored `_mb/` byte equality and markers | E | `./mb gen` |
 | CHK-11 | A plugin's `config.defaults.json` is an object under the config-text rules; its `config.schema.json` uses only the subset; defaults validate | E | `see docs/base/config.md#schema` |

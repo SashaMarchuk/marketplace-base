@@ -77,6 +77,7 @@ These are not built into the base. Each has a workaround that keeps `mb check` g
 | Importing existing user config files | A one-time script that reads each old file and writes the base shape, or calls `./mb config set <p> --layer user <pointer> '<json>'` per value. Or ask users to state their preferences again; skills save them. |
 | An advice or recommendations slot in config | a data file in `skills/<s>/references/` |
 | Eval cases that need a live connector or service | Eval scaffolds only write files. Keep such cases as manual checks, or stub the service in the scaffold. |
+| Test fixtures that hold fake secrets or `../` traversal paths | Add `mb-allow-leak: <reason>` (CHK-20) or `mb-allow-escape: <reason>` (CHK-08) to the line, in a comment or inside the string. |
 | A warning when an exported skill depends on agents or commands | Say so in the plugin README. A plain-folder export drops `agents/` and `commands/`. |
 
 ## Footprint
