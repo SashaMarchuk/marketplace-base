@@ -396,3 +396,19 @@ test('Pi package skips an included plugin that has no skills', async () => {
   assert.equal((await mb(root, ['gen'])).code, 0);
   assert.ok(!readJ(root, 'package.json').pi.skills.includes('./plugins/cmds-only/skills'));
 });
+
+test('displayName and dependencies go into the Claude Code manifest only', async () => {
+  const root = tmpRepo();
+  const rel = 'plugins/alpha/plugin.src.json';
+  const src = readJ(root, rel);
+  fs.writeFileSync(fromPosix(root, rel), JSON.stringify({ ...src, displayName: 'Alpha', dependencies: ['beta'] }, null, 2) + '\n');
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  const claude = readJ(root, 'plugins/alpha/.claude-plugin/plugin.json');
+  assert.equal(claude.displayName, 'Alpha');
+  assert.deepEqual(claude.dependencies, ['beta']);
+  for (const f of ['.codex-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'gemini-extension.json']) {
+    const m = readJ(root, `plugins/alpha/${f}`);
+    assert.equal(m.displayName, undefined, f);
+    assert.equal(m.dependencies, undefined, f);
+  }
+});

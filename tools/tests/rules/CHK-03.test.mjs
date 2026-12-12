@@ -38,3 +38,12 @@ test('CHK-03 rejects the reserved plugin names constructor and prototype', async
     assert.ok(r.some((e) => e.path === `plugins/${n}/plugin.src.json`), n);
   }
 });
+
+test('CHK-03 accepts displayName and dependencies on another plugin; rejects an unknown or self dependency', async () => {
+  const other = { 'plugins/other/plugin.src.json': JSON.stringify({ name: 'other', version: '0.1.0', description: 'Other.' }) };
+  assert.deepEqual(errors(await runRule('CHK-03', makeRepo({ ...other, 'plugins/demo/plugin.src.json': src({ displayName: 'Demo', dependencies: ['other'] }) }))), []);
+  let r = errors(await runRule('CHK-03', makeRepo({ 'plugins/demo/plugin.src.json': src({ dependencies: ['missing'] }) })));
+  assert.match(r[0].message, /"missing" is not a plugin of this marketplace/);
+  r = errors(await runRule('CHK-03', makeRepo({ 'plugins/demo/plugin.src.json': src({ dependencies: ['demo'] }) })));
+  assert.match(r[0].message, /the plugin itself/);
+});

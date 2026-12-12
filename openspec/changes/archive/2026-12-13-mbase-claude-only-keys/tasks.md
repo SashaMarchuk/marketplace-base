@@ -1,0 +1,1 @@
+- [x] Schema keys, Claude-only emit, CHK-03 dependency check, tests, docs
