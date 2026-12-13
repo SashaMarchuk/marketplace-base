@@ -30,6 +30,11 @@
     "repository": { "type": "string", "format": "uri" },
     "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
     "dependencies": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/$defs/kebab64" } },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "noRuntime": { "enum": ["fallback", "defaults"] } }
+    },
     "codex": {
       "type": "object",
       "additionalProperties": false,

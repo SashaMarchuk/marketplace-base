@@ -1,0 +1,2 @@
+- [x] `config.noRuntime` in the plugin source schema; gen swaps step 2 of the config block; refuse the key without `config.defaults.json`; test
+- [x] Docs: flow skill convention, Named entries recipe, per-host notes, changelog

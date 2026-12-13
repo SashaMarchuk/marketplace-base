@@ -6,6 +6,11 @@ A release that renames, moves or reclassifies a path you own, or changes an S fi
 
 ## [Unreleased]
 
+### Added
+
+- `config.noRuntime` in `plugin.src.json`: with `"defaults"`, the generated Configuration block tells the skill to use the shipped defaults when the resolver cannot run, instead of the FALLBACK.md merger tiers. A policy block (exit 4) still stops. Without the key the block is unchanged.
+- Docs: the optional `<p>-flow` skill for named saved setups, the "Named entries" config recipe (one-element arrays, whole-entry writes, refuse a name another layer holds), and how to keep host-specific notes in `references/hosts/<host>.md`.
+
 ## [0.3.1] - 2026-12-13
 
 ### Fixed

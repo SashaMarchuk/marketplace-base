@@ -32,8 +32,23 @@ const CONFIG_BODY = [
   '   If no runtime exists, follow the "Writes" step of FALLBACK.md.',
 ];
 
-export function configBlockBody(pluginName) {
-  return CONFIG_BODY.map((l) => l.replaceAll('<p>', pluginName)).join('\n') + '\n';
+// Step 2 when plugin.src.json sets "config": {"noRuntime": "defaults"}: no merger tiers, the shipped
+// defaults instead. Exits 2, 3, 4 and 5 keep their meaning (step 3).
+const STEP2_DEFAULTS = [
+  '2. If neither runtime exists, the command is denied, or it exits with a code not listed in step 3 (for',
+  '   example 9: node older than 20, or a crash) or prints no JSON, do not run the merger tiers of',
+  '   `<skill-dir>/_mb/FALLBACK.md`: use the shipped defaults (`defaults` in `<skill-dir>/_mb/kit.json`),',
+  '   tell the user in one line that saved settings and policy were not read, and go on.',
+];
+
+/** The config block body. noRuntime: "fallback" (default, FALLBACK.md tiers) or "defaults". */
+export function configBlockBody(pluginName, noRuntime = 'fallback') {
+  let lines = CONFIG_BODY;
+  if (noRuntime === 'defaults') {
+    const at = lines.findIndex((l) => l.startsWith('2. '));
+    lines = [...lines.slice(0, at), ...STEP2_DEFAULTS, ...lines.slice(at + 2)];
+  }
+  return lines.map((l) => l.replaceAll('<p>', pluginName)).join('\n') + '\n';
 }
 
 /** End offset of the frontmatter (just after the closing "---\n"), or 0 if there is none. */
@@ -45,8 +60,9 @@ function frontmatterEnd(text) {
 /**
  * New SKILL.md text. Returns { text } or { problem }.
  * configurable: fill (or insert) the config block. Otherwise: remove a config block if present.
+ * noRuntime: the plugin's `config.noRuntime` ("fallback" or "defaults"), see configBlockBody.
  */
-export function skillMdText(text, pluginName, configurable) {
+export function skillMdText(text, pluginName, configurable, noRuntime = 'fallback') {
   const { pairs, problems } = findMarkers(text);
   const bad = problems.filter((p) => p.id === 'config');
   if (bad.length) return { problem: `config marker: ${bad.map((p) => `${p.problem} at line ${p.line}`).join(', ')}` };
@@ -54,7 +70,7 @@ export function skillMdText(text, pluginName, configurable) {
   if (mine.length > 1) return { problem: 'config marker appears more than once' };
 
   if (configurable) {
-    const body = configBlockBody(pluginName);
+    const body = configBlockBody(pluginName, noRuntime);
     if (mine.length === 1) return { text: replaceMarker(text, 'config', body) };
     const { begin, end } = markerLines('config');
     const at = frontmatterEnd(text);

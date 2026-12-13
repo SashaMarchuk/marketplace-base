@@ -104,6 +104,9 @@ function loadPlugin(root, rel, example) {
   if (src.name !== name) throw new GenError(`${rel}/plugin.src.json: name "${src.name}" must equal the directory name "${name}"`);
 
   const configurable = isFile(fromPosix(root, `${rel}/config.defaults.json`));
+  if (src.config && !configurable) {
+    throw new GenError(`${rel}/plugin.src.json: "config" needs ${rel}/config.defaults.json (the plugin is not configurable)`);
+  }
   let defaults = null, schemaBytes = null;
   if (configurable) {
     defaults = readJsonFile(root, `${rel}/config.defaults.json`, 'config');
