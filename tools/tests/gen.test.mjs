@@ -397,7 +397,7 @@ test('Pi package skips an included plugin that has no skills', async () => {
   assert.ok(!readJ(root, 'package.json').pi.skills.includes('./plugins/cmds-only/skills'));
 });
 
-test('displayName and dependencies go into the Claude Code manifest only', async () => {
+test('displayName and dependencies go into the Claude Code manifest only; displayName also into its marketplace entry', async () => {
   const root = tmpRepo();
   const rel = 'plugins/alpha/plugin.src.json';
   const src = readJ(root, rel);
@@ -405,6 +405,9 @@ test('displayName and dependencies go into the Claude Code manifest only', async
   assert.equal((await mb(root, ['gen'])).code, 0);
   const claude = readJ(root, 'plugins/alpha/.claude-plugin/plugin.json');
   assert.equal(claude.displayName, 'Alpha');
+  const entry = readJ(root, '.claude-plugin/marketplace.json').plugins.find((p) => p.name === 'alpha');
+  assert.equal(entry.displayName, 'Alpha', 'the Claude marketplace entry shows the title too');
+  assert.equal(entry.dependencies, undefined);
   assert.deepEqual(claude.dependencies, ['beta']);
   for (const f of ['.codex-plugin/plugin.json', '.antigravity-plugin/plugin.json', 'gemini-extension.json']) {
     const m = readJ(root, `plugins/alpha/${f}`);

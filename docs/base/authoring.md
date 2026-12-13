@@ -35,7 +35,7 @@ plugins/<p>/
 
 Required: `name` (equals the folder name, kebab-case, ≤ 64), `version` (SemVer), `description` (1-1024 characters, ends with a period). Optional: `author` (defaults to the marketplace owner), `keywords` (≤ 10, kebab-case), `category`, `license`, `homepage`, `repository`, `displayName`, `dependencies`, `codex.policy`. No other keys are allowed; keep extra notes in the plugin's `README.md`.
 
-`displayName` (a short title) and `dependencies` (names of other plugins in this marketplace that must be installed with it) go only into the Claude Code manifest; the other hosts have no such key. `mb check` (CHK-03) rejects a dependency that is not a plugin here.
+`displayName` (a short title) and `dependencies` (names of other plugins in this marketplace that must be installed with it) go only into the Claude Code manifest (`displayName` also into the plugin's entry in the Claude Code marketplace file); the other hosts have no such key. `mb check` (CHK-03) rejects a dependency that is not a plugin here.
 
 `codex.policy` sets the plugin's entry in the Codex marketplace file: `installation` is `AVAILABLE` (default), `INSTALLED_BY_DEFAULT` or `NOT_AVAILABLE`, and `authentication` defaults to `ON_INSTALL`. It changes nothing for Claude Code.
 
