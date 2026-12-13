@@ -415,3 +415,47 @@ test('displayName and dependencies go into the Claude Code manifest only; displa
     assert.equal(m.dependencies, undefined, f);
   }
 });
+
+test('config.noRuntime "defaults" swaps only step 2 of the config block; a bad value or a non-configurable plugin is exit 3', async () => {
+  const root = tmpRepo();
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  const before = read(root, 'plugins/alpha/skills/alpha-one/SKILL.md').toString('utf8');
+  const rel = 'plugins/alpha/plugin.src.json';
+  const src = readJ(root, rel);
+  const write = (r, f, v) => fs.writeFileSync(fromPosix(r, f), JSON.stringify(v, null, 2) + '\n');
+
+  // "fallback" is the default: the block stays byte-identical.
+  write(root, rel, { ...src, config: { noRuntime: 'fallback' } });
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  assert.equal(read(root, 'plugins/alpha/skills/alpha-one/SKILL.md').toString('utf8'), before);
+
+  write(root, rel, { ...src, config: { noRuntime: 'defaults' } });
+  assert.equal((await mb(root, ['gen'])).code, 0);
+  for (const s of ['alpha-one', 'alpha-two']) {
+    const md = read(root, `plugins/alpha/skills/${s}/SKILL.md`).toString('utf8');
+    const block = md.slice(md.indexOf('<!-- mb:config:begin -->'), md.indexOf('<!-- mb:config:end -->'));
+    assert.match(block, /do not run the merger tiers of\n {3}`<skill-dir>\/_mb\/FALLBACK\.md`: use the shipped defaults/);
+    assert.match(block, /saved settings and policy were not read, and go on\./);
+    assert.doesNotMatch(block, /follow `<skill-dir>\/_mb\/FALLBACK\.md` exactly/);
+    // Exits 4 and 2, 3, 5 still stop; only step 2 changed.
+    assert.match(block, /- exit 4: tell the user this skill is blocked[\s\S]*and stop\./);
+    assert.match(block, /- exit 2, 3 or 5: show `errors` and stop\./);
+  }
+  const after = read(root, 'plugins/alpha/skills/alpha-one/SKILL.md').toString('utf8').split('\n');
+  const removed = before.split('\n').filter((l) => !after.includes(l));
+  assert.deepEqual(removed.map((l) => l.trim().slice(0, 12)), ['2. If neithe', 'node older t'], 'only the two lines of step 2 go');
+  assert.equal((await mb(root, ['gen', '--check'])).code, 0);
+  // The generated manifests do not carry the key.
+  assert.equal(readJ(root, 'plugins/alpha/.claude-plugin/plugin.json').config, undefined);
+  assert.equal(readJ(root, 'plugins/alpha/.codex-plugin/plugin.json').config, undefined);
+
+  write(root, rel, { ...src, config: { noRuntime: 'skip' } });
+  assert.equal((await mb(root, ['gen'])).code, 3);
+
+  const beta = 'plugins/beta/plugin.src.json';
+  write(root, rel, src);
+  write(root, beta, { ...readJ(root, beta), config: { noRuntime: 'defaults' } });
+  const r = await mb(root, ['gen']);
+  assert.equal(r.code, 3);
+  assert.match(r.err, /plugins\/beta\/plugin\.src\.json: "config" needs/);
+});

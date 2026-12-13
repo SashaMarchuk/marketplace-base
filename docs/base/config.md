@@ -71,7 +71,7 @@ Strict text rules for every config file: integers only (no `1.5`, `1.0` or `1e3`
 2. **Enforced.** `enforced` values from team, then org, overwrite the result and **lock** those paths. A personal value at a locked path is overridden (`LOCKED_OVERRIDE` warning). If team and org lock the same path with different values, org wins (`ENFORCED_CONFLICT`; `./mb check` also reports it in CI).
 3. **Access.** `deny` is a union: a match in any layer blocks the plugin. `allow` is an intersection: every layer that declares `allow` must match the plugin. `*` matches any run of characters. A blocked or disabled plugin makes the resolver exit 4.
 
-There is no per-key merge strategy. To get a list that higher layers add to (a union) or an object that a higher layer replaces whole, model it as shown in [migrating.md](migrating.md#config-merge-recipes).
+There is no per-key merge strategy. To get a list that higher layers add to (a union) or an object that a higher layer replaces whole, model it as shown in [migrating.md](migrating.md#config-merge-recipes). For entries that users name and save, see [Named entries](#named-entries).
 
 Failure handling:
 
@@ -119,6 +119,8 @@ The generated SKILL.md block that tells the agent all this looks like this (inde
        `node "<skill-dir>/_mb/resolve.mjs" --plugin <p>` (node 20 or later). ...
     <!-- mb:config:end -->
 
+With `"config": {"noRuntime": "defaults"}` in `plugin.src.json`, step 2 differs (see [Tiers](#when-no-runtime-exists-use-the-defaults)).
+
 ## Writing settings
 
 People can write a setting from a clone of the marketplace with `./mb config set <p> --layer user|project|project-local [--shared] <json-pointer> '<json>' [--cwd dir]`, and remove one with `./mb config unset <p> --layer ... [--shared] <json-pointer> [--cwd dir]`. Both run the same command as the skill (below), print the resolver JSON on stdout and the file they wrote on stderr (`resolve.mjs: wrote <path>`). The value is JSON, so a string needs its quotes inside the shell quotes: `'"table"'`, not `table` (an unquoted string fails with exit 2 and says so). The skill saves a stated preference with:
@@ -138,6 +140,16 @@ node "<skill-dir>/_mb/resolve.mjs" unset --plugin <p> --layer user|project|proje
 - A `project-local` write also makes sure `<root>/.<mkt>/.gitignore` lists `config.local.json` (it creates or extends that file; it never runs git), so the file stays out of git in any repo. This happens silently and on purpose: ignoring the file is stronger than warning that it is not ignored. The file is added even when the root `.gitignore` already covers it; that is harmless. The derived marketplace's own `.gitignore` lists it too.
 - `project-local` is per checkout: another clone or worktree of the same repo has its own `config.local.json`.
 - Other exit-3 codes of `set`/`unset`: `SCHEMA_INVALID` (value violates `config.schema.json`), `FILE_INVALID` (target file unparsable; never rewritten).
+
+## Named entries
+
+Some plugins let users save named setups (for example `flows.deep-review`), usually from an optional `<p>-flow` skill ([authoring.md](authoring.md#configurable-skills)). Store them so that one name never mixes fields from two layers:
+
+- **A map of one-element arrays.** `{"flows": {"deep-review": [{"agents": 5, "debate": true}]}}`. Arrays replace whole, so a `deep-review` in the user file replaces the project's `deep-review` whole; the skill reads element 0. A plain object would merge field by field: a user entry `{"agents": 5}` over a project entry `{"agents": 3, "debate": true}` resolves to `{"agents": 5, "debate": true}`, a mix nobody saved. (A whole object works too when every layer writes every field, but nothing enforces that.)
+- **Whole-entry writes.** Write the entry in one call at `/flows/<name>`: `set --layer user /flows/deep-review '[{"agents":5,"debate":true}]'`. Never write an indexed pointer such as `/flows/deep-review/0/agents`: today `set` turns the array into an object with the key `"0"` (base issue #28). To change one field, write the whole entry again.
+- **Delete.** `unset --layer <l> /flows/<name>` removes the entry from that layer, so a lower layer's entry with the same name shows again. `set --layer <l> /flows/<name> null` hides the name in every layer below `<l>` as well (merge-patch `null`); use it to hide a shipped default entry.
+- **Name clashes.** Provenance names the layer of the whole entry: `"/flows/deep-review": "project"`. Before a save, resolve and read `provenance["/flows/<name>"]`. If it names a layer other than the target layer, refuse the save and say which layer has the name: a save in a higher layer would silently replace that entry, and a save in a lower layer would never be used. The user picks another name, or edits the entry in the layer that holds it. If it names the target layer, the save is an edit of that entry. Provenance shows only the winning layer, so a name that the target layer already shadows is not reported again. Also refuse a name under a path in `locked`.
+- **Built-in entries** ship in `config.defaults.json` under the same map. Name keys follow the key rule above (`^[A-Za-z0-9_:-]{1,64}$`).
 
 ## Schema
 
@@ -159,6 +171,18 @@ The agent follows `_mb/FALLBACK.md` step by step. Key points:
 - Tiers b and c never write config. They show you the file and JSON to add instead.
 - **Opt out:** the org sets `"enforced": {"settings": {"merge": {"allowGenerated": false}}}` in `policy/org.json`, or a user sets `"merge": {"allowGenerated": false}` in the user file. The skill then stops when no runtime exists.
 - `./mb check`, `./mb policy emit` and CI always use tier a.
+
+### When no runtime exists: use the defaults
+
+A plugin whose skills must keep working without a runtime, and that accepts running without saved settings and policy in that case, can skip tiers b and c. Set this in `plugin.src.json`:
+
+```json
+{ "config": { "noRuntime": "defaults" } }
+```
+
+Step 2 of its generated Configuration block then says: if neither runtime exists, the command is denied, or it exits with an unlisted code or prints no JSON, do not run the merger tiers of FALLBACK.md; use the shipped `defaults` from `<skill-dir>/_mb/kit.json`, tell the user in one line that saved settings and policy were not read, and go on. Exits 2, 3, 4 and 5 keep their meaning: a resolver that runs and reports a block (exit 4) still stops the skill.
+
+The cost: when the resolver cannot run, nothing reads the org, team or personal files, so `enforced` values and `access.deny` are not applied and saved preferences are ignored for that run. Do not use it for a plugin that policy must be able to block or lock. `merge.allowGenerated: false` does not apply in this mode, because no merger is generated. The default is `"fallback"` (the tiers above). `mb gen` refuses the key on a plugin without `config.defaults.json`.
 
 **Size.** The resolver's 450-line cap counts code lines only (blank lines and `//` comment lines are free). `./mb test` prints the current numbers on every run: a `size:` diagnostic line with the code lines of `resolve.mjs` and the total code lines of all non-test tooling under `tools/`.
 

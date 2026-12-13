@@ -51,7 +51,7 @@ export async function build(root) {
     for (const m of manifestFiles(p, repo, version)) files.set(m.rel, json(m.value));
     for (const s of p.skills) {
       const text = readBytes(fromPosix(root, s.skillMd)).toString('utf8');
-      const r = skillMdText(text, p.name, p.configurable);
+      const r = skillMdText(text, p.name, p.configurable, p.src.config?.noRuntime);
       if (r.problem) problems.push({ path: s.skillMd, message: r.problem });
       else files.set(s.skillMd, Buffer.from(r.text, 'utf8'));
     }

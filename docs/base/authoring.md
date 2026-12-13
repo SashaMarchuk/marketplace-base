@@ -33,7 +33,7 @@ plugins/<p>/
 }
 ```
 
-Required: `name` (equals the folder name, kebab-case, ≤ 64), `version` (SemVer), `description` (1-1024 characters, ends with a period). Optional: `author` (defaults to the marketplace owner), `keywords` (≤ 10, kebab-case), `category`, `license`, `homepage`, `repository`, `displayName`, `dependencies`, `codex.policy`. No other keys are allowed; keep extra notes in the plugin's `README.md`.
+Required: `name` (equals the folder name, kebab-case, ≤ 64), `version` (SemVer), `description` (1-1024 characters, ends with a period). Optional: `author` (defaults to the marketplace owner), `keywords` (≤ 10, kebab-case), `category`, `license`, `homepage`, `repository`, `displayName`, `dependencies`, `codex.policy`, `config.noRuntime` (configurable plugins only, see [config.md](config.md#when-no-runtime-exists-use-the-defaults)). No other keys are allowed; keep extra notes in the plugin's `README.md`.
 
 `displayName` (a short title) and `dependencies` (names of other plugins in this marketplace that must be installed with it) go only into the Claude Code manifest (`displayName` also into the plugin's entry in the Claude Code marketplace file); the other hosts have no such key. `mb check` (CHK-03) rejects a dependency that is not a plugin here.
 
@@ -76,6 +76,10 @@ These keep a skill working in Claude Code, Codex and a plain skills folder (`mb 
 ## Configurable skills
 
 Add `config.defaults.json` to the plugin and read [config.md](config.md). It is a bare settings object, for example `{ "sections": ["Summary", "Decisions"], "language": "en" }` (not `{"settings": ...}`). `./mb gen` then vendors `_mb/` into each skill and inserts a generated "Configuration" block into each SKILL.md. Write the rest of the skill assuming the settings are known, for example "use the `sections` setting as the headings".
+
+**Optional flow skill.** Most plugins need nothing beyond the generated block: the user states a preference and the skill saves it. A plugin whose users build **named saved setups** ("flows", such as a named review profile) MAY ship one extra skill named `<p>-flow` (for example `release-notes-flow`) that lists, creates, edits and deletes them. Keep it separate from the main skill, so the main skill stays short and the flow skill fires only when someone manages setups. Only plugins that need it ship one. Store the entries as the [Named entries](config.md#named-entries) recipe says. The name carries the plugin prefix because skill names are unique across the marketplace.
+
+**A file for one host only.** A skill cannot ship a file that only one host installs. The [Agent Skills](https://agentskills.io/specification) format has no per-host mechanism, hosts copy the whole skill folder, and `npx skills add` puts one folder where several agents read it. Put host-specific notes in `<skill-dir>/references/hosts/<host>.md` and add one line to SKILL.md, such as "If you are running in Codex, read `<skill-dir>/references/hosts/codex.md`". A file that is never read costs nothing; only SKILL.md enters the context. `mb check` (CHK-06) already checks that these links exist.
 
 ## Plugin tests
 
