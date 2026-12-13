@@ -1,0 +1,1 @@
+- [x] Emit displayName in the Claude marketplace entry, test, docs

@@ -21,6 +21,7 @@ export function claudeMarketplace(repo) {
     plugins: repo.included.map((p) => {
       const e = { category: category(p, repo), description: p.src.description, name: p.name, source: `./${p.dir}` };
       if (p.src.keywords !== undefined) e.keywords = p.src.keywords;
+      if (p.src.displayName !== undefined) e.displayName = p.src.displayName;
       return e;
     }),
   };

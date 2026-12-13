@@ -31,7 +31,7 @@ Each plugin SHALL have exactly one hand-edited manifest source, `plugin.src.json
 - **THEN** the Codex manifest has the Claude key set and no `interface` or `skills` key (test tools/tests/gen.test.mjs)
 
 ### Requirement: MB-GEN-004 Claude marketplace
-`mb gen` SHALL write `.claude-plugin/marketplace.json` with `metadata.description`, `name`, `owner` and one `plugins` entry per plugin sorted by name, and SHALL NOT copy plugin versions into the entries.
+`mb gen` SHALL write `.claude-plugin/marketplace.json` with `metadata.description`, `name`, `owner` and one `plugins` entry per plugin sorted by name, carrying the plugin's `displayName` when its source sets one, and SHALL NOT copy plugin versions into the entries.
 
 #### Scenario: Claude marketplace lists plugins
 - **WHEN** `./mb gen` runs on a repo with two plugins

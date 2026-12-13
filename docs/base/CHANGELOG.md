@@ -6,6 +6,12 @@ A release that renames, moves or reclassifies a path you own, or changes an S fi
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-13
+
+### Fixed
+
+- A plugin's `displayName` also goes into its entry in `.claude-plugin/marketplace.json`, so the title shows before install as it did in a hand-written marketplace.
+
 ## [0.3.0] - 2026-12-13
 
 ### Added
