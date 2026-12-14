@@ -1,0 +1,1 @@
+- [x] Rename the text, the base marketplace name and the base URL; regenerate; init accepts both names; tests; moved note; release 0.5.0

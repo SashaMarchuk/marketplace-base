@@ -3,7 +3,7 @@
 # Runs (bash or sh) in the eval workspace. Writes .<mkt>/config.json, where <mkt> is
 # EVAL_MB_MARKETPLACE if set, else the "name" in the nearest marketplace.config.json above
 # this script (claude plugin eval gives scaffolds a minimal env without EVAL_* variables),
-# else "marketplace-base".
+# else "open-marketplace".
 set -eu
 mkt="${EVAL_MB_MARKETPLACE:-}"
 if [ -z "$mkt" ]; then
@@ -13,7 +13,7 @@ if [ -z "$mkt" ]; then
     mkt=$(node -e 'process.stdout.write(String(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).name || ""))' "$d/marketplace.config.json" 2>/dev/null || true)
   fi
 fi
-mkt="${mkt:-marketplace-base}"
+mkt="${mkt:-open-marketplace}"
 # Make the workspace its own project root: the resolver finds the project layer at
 # `git rev-parse --show-toplevel`, and the Claude eval sandbox sits inside another git repo.
 git init -q . 2>/dev/null || true

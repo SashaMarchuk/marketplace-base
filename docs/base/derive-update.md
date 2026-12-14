@@ -7,8 +7,8 @@ Requirements: [openspec/specs/mb-base-update](../../openspec/specs/mb-base-updat
 Any of these works, because updates do not need shared git history:
 
 - the GitHub **Use this template** button;
-- `gh repo create acme-skills --template SashaMarchuk/marketplace-base`;
-- `git clone https://github.com/SashaMarchuk/marketplace-base acme-skills`. Then run `git remote rename origin base` (or `git remote remove origin`) and add your own repo as `origin`; otherwise `origin` still points at the base.
+- `gh repo create acme-skills --template SashaMarchuk/open-marketplace`;
+- `git clone https://github.com/SashaMarchuk/open-marketplace acme-skills`. Then run `git remote rename origin base` (or `git remote remove origin`) and add your own repo as `origin`; otherwise `origin` still points at the base.
 
 ## 2. Initialise
 
@@ -23,7 +23,7 @@ Any of these works, because updates do not need shared git history:
 - writes `.mb-lock.json` with the base tag, its commit and the hash of every base-owned file. The commit comes from `base.url`, or from a local tag of the same name (a clone). If neither has the tag, init says which lookup failed and records no commit; the next `base-update` fills it in;
 - runs `./mb gen` and `./mb check`, then prints next steps.
 
-It refuses the name `marketplace-base` and refuses to run twice (an existing `.mb-lock.json`) unless you pass `--force`. A forced re-run never overwrites your seed files. It writes only the seed files that are missing. With `--examples`, it also updates `includeExamples` and deletes the examples that are no longer selected.
+It refuses the base's own name (`open-marketplace`, or `marketplace-base` from before 0.5.0) and refuses to run twice (an existing `.mb-lock.json`) unless you pass `--force`. A forced re-run never overwrites your seed files. It writes only the seed files that are missing. With `--examples`, it also updates `includeExamples` and deletes the examples that are no longer selected.
 
 ### Drop an example later
 
@@ -87,7 +87,7 @@ A conflict is a base-owned file you edited, or a file of yours at a path the new
 
 Exit 6 from conflicts is a partial update. The other files are already updated and the lock already names the new tag, so the tree is not clean. To finish:
 
-1. Commit the partial update: `git add -A && git commit -m "marketplace-base update to <tag> (conflicts pending)"`.
+1. Commit the partial update: `git add -A && git commit -m "open-marketplace update to <tag> (conflicts pending)"`.
 2. Run `./mb base-update --to <tag> --force` to take the base version, or `--keep` to keep yours. Or revert your change, or upstream it to the base, and run `./mb base-update --to <tag>` again.
 
 The exit-6 stop for edited base tooling (step 2 above) is different: it happens before anything is changed. Revert those files, or pass `--force`.

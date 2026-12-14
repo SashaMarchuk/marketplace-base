@@ -1,10 +1,18 @@
 # Changelog
 
-All notable changes to marketplace-base. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
+All notable changes to open-marketplace (named `marketplace-base` before 0.5.0). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
 A release that renames, moves or reclassifies a path you own, or changes an S file schema, has a **Migration** note here and, if needed, a script in `.mb/migrations/<x.y.z>.mjs` that `./mb base-update` runs for you.
 
 ## [Unreleased]
+
+## [0.5.0] - 2026-12-14
+
+### Changed
+
+- The repo is renamed from `marketplace-base` to `open-marketplace`. GitHub redirects the old web links, clones, `git fetch` and the API, so a derived marketplace keeps working with nothing done by hand. Optional: set `base.url` in your `marketplace.config.json` to the open-marketplace URL; the next `./mb base-update` records it in `.mb-lock.json`. The README, docs, seeds, tool messages and tests use the new name. The tool (`mb`), `.mb-lock.json` and `.mb/` keep their names.
+- The base's own marketplace is now named `open-marketplace` (display name "Open Marketplace"). This matters only if you installed the example plugins from the base itself: they are now `<plugin>@open-marketplace`, and their config folder is `.open-marketplace/` (was `.marketplace-base/`). A derived marketplace keeps its own name and config folder.
+- `mb init` treats both names as the base: it refuses either as `--name`, accepts a fresh copy of an older tag, and still warns when `origin` points at the base through the old URL.
 
 ## [0.4.0] - 2026-12-14
 

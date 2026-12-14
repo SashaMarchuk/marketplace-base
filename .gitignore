@@ -4,6 +4,6 @@ node_modules/
 
 # mb:gitignore:begin
 .mb/leak-denylist.txt
-.marketplace-base/config.local.json
+.open-marketplace/config.local.json
 dist/
 # mb:gitignore:end

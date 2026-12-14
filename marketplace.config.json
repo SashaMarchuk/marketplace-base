@@ -1,7 +1,7 @@
 {
   "$schema": "./tools/schemas/marketplace-config.schema.json",
   "base": {
-    "url": "https://github.com/SashaMarchuk/marketplace-base"
+    "url": "https://github.com/SashaMarchuk/open-marketplace"
   },
   "ci": {
     "osMatrix": [
@@ -28,9 +28,9 @@
     ]
   },
   "description": "A base for agent-skill marketplaces that work in Claude Code, Codex and any agent that reads Agent Skills.",
-  "displayName": "Marketplace Base",
+  "displayName": "Open Marketplace",
   "distribution": {
-    "repo": "SashaMarchuk/marketplace-base",
+    "repo": "SashaMarchuk/open-marketplace",
     "source": "github"
   },
   "evals": {
@@ -39,9 +39,9 @@
     "threshold": 0.6
   },
   "includeExamples": true,
-  "name": "marketplace-base",
+  "name": "open-marketplace",
   "owner": {
-    "name": "marketplace-base contributors"
+    "name": "open-marketplace contributors"
   },
   "policyEmit": {
     "marketplaceOnly": false

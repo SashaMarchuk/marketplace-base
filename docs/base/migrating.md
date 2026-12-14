@@ -1,6 +1,6 @@
 # Migrating an existing marketplace
 
-How to move an existing plugin marketplace (hand-written manifests, commands, agents, hooks, maybe your own config resolver and tests) onto marketplace-base. It also lists what the base does not do, with a workaround for each.
+How to move an existing plugin marketplace (hand-written manifests, commands, agents, hooks, maybe your own config resolver and tests) onto open-marketplace. It also lists what the base does not do, with a workaround for each.
 
 ## Steps
 

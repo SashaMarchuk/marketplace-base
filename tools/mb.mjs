@@ -107,7 +107,7 @@ function readBaseVersion(root) {
 function helpText(cmds) {
   const width = Math.max(8, ...cmds.map((c) => c.name.length)) + 2;
   const lines = [
-    'mb: marketplace-base CLI',
+    'mb: open-marketplace CLI',
     '',
     'Usage: ./mb <command> [args]      (Windows: mb.cmd <command> [args])',
     '',

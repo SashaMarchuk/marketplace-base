@@ -4,7 +4,7 @@ You can add a working, tested skill in under 10 minutes. You need Node.js 20 or 
 
 AI agents: also read [AGENTS.md](AGENTS.md).
 
-This file belongs to marketplace-base and is replaced by `./mb base-update`. In a derived marketplace, put your own contributor notes in `AGENTS.md` (outside the generated block) or under `docs/`.
+This file belongs to open-marketplace and is replaced by `./mb base-update`. In a derived marketplace, put your own contributor notes in `AGENTS.md` (outside the generated block) or under `docs/`.
 
 ## The 10-minute path
 

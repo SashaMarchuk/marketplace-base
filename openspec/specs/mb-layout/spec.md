@@ -1,7 +1,7 @@
 # mb-layout Specification
 
 ## Purpose
-Defines the repo layout of a marketplace built on marketplace-base: who owns each path, which text is generated, and how drift is hashed.
+Defines the repo layout of a marketplace built on open-marketplace: who owns each path, which text is generated, and how drift is hashed.
 
 ## Requirements
 

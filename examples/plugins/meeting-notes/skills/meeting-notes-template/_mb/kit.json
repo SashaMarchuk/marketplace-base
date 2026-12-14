@@ -17,7 +17,7 @@
     "user",
     "project-local"
   ],
-  "marketplace": "marketplace-base",
+  "marketplace": "open-marketplace",
   "plugin": "meeting-notes",
   "skill": "meeting-notes-template",
   "specVersion": 1

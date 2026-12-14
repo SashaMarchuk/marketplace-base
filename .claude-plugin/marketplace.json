@@ -2,9 +2,9 @@
   "metadata": {
     "description": "A base for agent-skill marketplaces that work in Claude Code, Codex and any agent that reads Agent Skills."
   },
-  "name": "marketplace-base",
+  "name": "open-marketplace",
   "owner": {
-    "name": "marketplace-base contributors"
+    "name": "open-marketplace contributors"
   },
   "plugins": [
     {
