@@ -22,4 +22,4 @@ Report privately through GitHub: **Security > Report a vulnerability** on this r
 
 ## Supported versions
 
-Only the latest release of marketplace-base receives fixes. Derived marketplaces get them with `./mb base-update`.
+Only the latest release of open-marketplace receives fixes. Derived marketplaces get them with `./mb base-update`.

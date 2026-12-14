@@ -242,7 +242,7 @@ ftest('init from a template copy (lightweight tag v0.1.0): seeds, lock with the 
   assert.equal(cfg.base.url, BARE_URL);
   assert.equal(cfg.includeExamples, true);
   const license = read(dir, 'LICENSE');
-  assert.match(license, /^Copyright \(c\) 2026 marketplace-base contributors$/m);
+  assert.match(license, /^Copyright \(c\) 2026 open-marketplace contributors$/m);
   assert.match(license, new RegExp(`^Copyright \\(c\\) ${new Date().getUTCFullYear()} Alice$`, 'm'));
   assert.match(read(dir, 'README.md'), /^# Acme Skills/);
   assert.match(read(dir, 'USAGE.md'), /acme\/acme-skills/);
@@ -276,7 +276,9 @@ ftest('init refusals write nothing', () => {
   const dir = fresh('refuse');
   deriveTemplateCopy(BARE_URL, 'v0.1.0', dir, ENV);
   const status = () => gitc(dir, 'status', '--porcelain');
-  let r = mb(dir, 'init', '--name', 'marketplace-base', '--display', 'X', '--owner', 'Alice');
+  let r = mb(dir, 'init', '--name', 'open-marketplace', '--display', 'X', '--owner', 'Alice');
+  assert.equal(r.code, 2, out(r));
+  r = mb(dir, 'init', '--name', 'marketplace-base', '--display', 'X', '--owner', 'Alice');
   assert.equal(r.code, 2, out(r));
   r = mb(dir, 'init', '--display', 'X', '--owner', 'Alice');
   assert.equal(r.code, 2, out(r));

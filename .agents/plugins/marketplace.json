@@ -1,8 +1,8 @@
 {
   "interface": {
-    "displayName": "Marketplace Base"
+    "displayName": "Open Marketplace"
   },
-  "name": "marketplace-base",
+  "name": "open-marketplace",
   "plugins": [
     {
       "category": "Productivity",

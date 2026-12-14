@@ -4,7 +4,7 @@
   "keywords": [
     "pi-package"
   ],
-  "name": "marketplace-base",
+  "name": "open-marketplace",
   "pi": {
     "skills": [
       "./examples/plugins/changelog-entry/skills",

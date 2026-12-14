@@ -114,7 +114,7 @@ function currentHash(root, rel) {
  */
 function computePlan({ root, lock, commit, tree, pre, flags }) {
   const ownBytes = tree.has('.mb/ownership.json') ? readBlobs(root, [tree.get('.mb/ownership.json').sha]).get(tree.get('.mb/ownership.json').sha) : null;
-  if (!ownBytes) throw Object.assign(new Error(`${commit} has no .mb/ownership.json; not a marketplace-base commit`), { exitCode: 1 });
+  if (!ownBytes) throw Object.assign(new Error(`${commit} has no .mb/ownership.json; not a open-marketplace commit`), { exitCode: 1 });
   const classify = compileOwnership(parseOwnership(ownBytes));
   let includeExamples = true;
   try {
@@ -382,7 +382,7 @@ async function phaseTwo(ctx, root, lock, flags, statePath) {
 
   if (conflicts.length && !flags.force && !flags.keep) {
     ctx.stderr(`mb base-update: ${conflicts.length} conflict(s) left untouched; the other files were updated and the lock is now ${tag}. Next:
-  1. commit this partial update:  git add -A && git commit -m "marketplace-base update to ${tag} (conflicts pending)"
+  1. commit this partial update:  git add -A && git commit -m "open-marketplace update to ${tag} (conflicts pending)"
   2. resolve the conflicts:       ./mb base-update --to ${tag} --force   (take the base version)
                               or  ./mb base-update --to ${tag} --keep    (keep yours; ./mb check stays red until resolved)
      or revert your change / upstream it to the base, then re-run ./mb base-update --to ${tag}\n`);

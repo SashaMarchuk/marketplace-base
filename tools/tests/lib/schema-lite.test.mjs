@@ -85,13 +85,13 @@ test('plugin-src schema', () => {
 test('marketplace-config schema', () => {
   const s = loadSchema(ROOT, 'marketplace-config');
   const good = {
-    $schema: './tools/schemas/marketplace-config.schema.json', name: 'marketplace-base',
-    displayName: 'Marketplace Base', description: 'A base for agent-skill marketplaces.',
+    $schema: './tools/schemas/marketplace-config.schema.json', name: 'open-marketplace',
+    displayName: 'Open Marketplace', description: 'A base for agent-skill marketplaces.',
     owner: { name: 'Example Owner', email: 'owner@example.com' },
     distribution: { source: 'github', repo: 'acme/skills' }, includeExamples: true,
     config: { layers: ['skill-defaults', 'org', 'team', 'project', 'user', 'project-local'] },
     codex: { defaultCategory: 'Productivity', policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' } },
-    base: { url: 'https://github.com/acme/marketplace-base' }, ci: { osMatrix: ['ubuntu-latest'] },
+    base: { url: 'https://github.com/acme/open-marketplace' }, ci: { osMatrix: ['ubuntu-latest'] },
     policyEmit: { marketplaceOnly: false },
     evals: { threshold: 0.6, runs: 3, maxCostUsd: 5, models: { claude: 'm1', codex: 'm2', judge: 'm3' } },
   };
@@ -113,7 +113,7 @@ test('lock schema', () => {
   const s = loadSchema(ROOT, 'lock');
   const good = {
     adopted: ['code-review'], lockVersion: 1,
-    base: { url: 'https://github.com/acme/marketplace-base', tag: 'v1.2.0', commit: 'a'.repeat(40) },
+    base: { url: 'https://github.com/acme/open-marketplace', tag: 'v1.2.0', commit: 'a'.repeat(40) },
     files: { 'tools/mb.mjs': 'b'.repeat(64) },
   };
   ok(s, good);

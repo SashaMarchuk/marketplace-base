@@ -136,11 +136,11 @@ jobs:
           git config user.email "mb-base-update@users.noreply.github.com"
           git switch -c "$branch"
           git apply --index "$IN/base-update.patch"
-          git -c core.hooksPath=/dev/null commit -q -m "chore: marketplace-base update to $tag"
+          git -c core.hooksPath=/dev/null commit -q -m "chore: open-marketplace update to $tag"
           git push origin "HEAD:refs/heads/$branch"
           body="$IN/body.md"
           {
-            echo "Automated marketplace-base update to \`$tag\`."
+            echo "Automated open-marketplace update to \`$tag\`."
             echo
             echo '```'
             tail -n 60 "$IN/report.txt"
@@ -152,10 +152,10 @@ jobs:
           } > "$body"
           if [ "$HAS_TOKEN" = "true" ]; then
             gh pr create --repo "$REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
-              --title "marketplace-base update to $tag" --body-file "$body"
+              --title "open-marketplace update to $tag" --body-file "$body"
           else
             {
-              echo "## marketplace-base $tag is on branch \`$branch\`"
+              echo "## open-marketplace $tag is on branch \`$branch\`"
               echo
               echo "Open the PR: $SERVER/$REPO/compare/$DEFAULT_BRANCH...$branch?expand=1"
               echo

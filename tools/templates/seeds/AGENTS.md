@@ -2,7 +2,7 @@
 
 Instructions for AI coding agents (Claude Code, Codex and others) working in this repo. Humans: see [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-This repo is an agent-skill marketplace built on marketplace-base. Skills live in `plugins/<p>/skills/<s>/SKILL.md` (and `examples/plugins/` in the base). The only tool is `./mb` (`mb.cmd` on Windows); run `./mb --help` to list commands.
+This repo is an agent-skill marketplace built on open-marketplace. Skills live in `plugins/<p>/skills/<s>/SKILL.md` (and `examples/plugins/` in the base). The only tool is `./mb` (`mb.cmd` on Windows); run `./mb --help` to list commands.
 
 ## Project notes
 

@@ -21,7 +21,7 @@
     "user",
     "project-local"
   ],
-  "marketplace": "marketplace-base",
+  "marketplace": "open-marketplace",
   "plugin": "code-review",
   "skill": "code-review-checklist",
   "specVersion": 1

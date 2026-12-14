@@ -3,8 +3,9 @@
 // `.mb-lock.json` (B and E paths only), then runs `gen` and `check`.
 //
 // Safety: every input is validated and every seed is rendered in memory BEFORE the first write.
-// Refuses when a lock exists (unless --force), when the name is `marketplace-base`, when the repo
-// is no longer a pristine base copy (marketplace.config.json#name != marketplace-base, unless
+// Refuses when a lock exists (unless --force), when the name is the base's own (`open-marketplace`,
+// or `marketplace-base`, its name before 0.5.0), when the repo is no longer a pristine base copy
+// (marketplace.config.json#name is neither of those, unless
 // --force), and when the marketplace sits in a subdirectory of an enclosing git repo.
 //
 // `--examples` is recorded in `includeExamples` (all -> true, none -> false, a list ->
@@ -41,6 +42,8 @@ export const options = {
 
 const SEEDS_DIR = ['tools', 'templates', 'seeds'];
 const CONFIG = 'marketplace.config.json';
+// The base's own marketplace name, and the name it had before 0.5.0 (a fresh copy of an older tag).
+const BASE_NAMES = ['open-marketplace', 'marketplace-base'];
 // Seed file name -> target path (a real `.gitignore` inside seeds/ would act as an ignore file).
 const SEED_RENAMES = { gitignore: '.gitignore' };
 
@@ -93,7 +96,7 @@ export async function run(argv, ctx) {
     // eslint-disable-next-line no-control-regex
     if (v[k] !== undefined && /[\u0000-\u001f\u007f]/.test(v[k])) throw ctx.usageError(`--${k} must not contain control characters or newlines`);
   }
-  if (v.name === 'marketplace-base') throw ctx.usageError('--name marketplace-base is the base itself; choose your own marketplace name');
+  if (BASE_NAMES.includes(v.name)) throw ctx.usageError(`--name ${v.name} is the base itself; choose your own marketplace name`);
 
   // Never act on an enclosing repo (a marketplace in a subdirectory of another checkout).
   const top = gitRoot(root);
@@ -103,8 +106,8 @@ export async function run(argv, ctx) {
   if (lockExists && !v.force) throw ctx.fail(1, `${LOCK_FILE} exists: this repo is already initialised (use --force to re-run init; it writes only missing seed files and applies --examples, never overwriting yours)`);
 
   const baseConfig = parse(fs.readFileSync(path.join(root, CONFIG)));
-  if (!lockExists && baseConfig.name !== 'marketplace-base' && !v.force) {
-    throw ctx.fail(1, `${CONFIG} names "${baseConfig.name}", not marketplace-base: this is not a fresh copy of the base (use --force to init anyway)`);
+  if (!lockExists && !BASE_NAMES.includes(baseConfig.name) && !v.force) {
+    throw ctx.fail(1, `${CONFIG} names "${baseConfig.name}", not open-marketplace: this is not a fresh copy of the base (use --force to init anyway)`);
   }
   const baseUrl = baseConfig?.base?.url;
   if (typeof baseUrl !== 'string' || !baseUrl) throw ctx.fail(3, `${CONFIG}: base.url is missing`);
@@ -181,7 +184,9 @@ export async function run(argv, ctx) {
   // Base commit of the tag: peeled ^{} line preferred (annotated), else the plain line (lightweight).
   const { commit, why } = baseCommit(root, baseUrl, tag);
   const origin = runGit(['remote', 'get-url', 'origin'], { cwd: root });
-  const originIsBase = origin.code === 0 && urlKey(origin.stdout) === urlKey(baseUrl);
+  // A clone made before the rename still has the old repo name in its origin URL (GitHub redirects it).
+  const baseKeys = [urlKey(baseUrl), urlKey(baseUrl).replace(/\/open-marketplace$/, '/marketplace-base')];
+  const originIsBase = origin.code === 0 && baseKeys.includes(urlKey(origin.stdout));
 
   // ---- writes start here ----
   for (const [target, content] of rendered) {
@@ -221,7 +226,7 @@ export async function run(argv, ctx) {
 
   ctx.stdout(`
 Next steps:
-  1. Review the changes, then commit:  git add -A && git commit -m "Initialise ${v.name} from marketplace-base ${tag}"
+  1. Review the changes, then commit:  git add -A && git commit -m "Initialise ${v.name} from open-marketplace ${tag}"
   2. Add a skill:                      ./mb new skill <plugin>/<skill> "<what it does>. Use when <trigger>."
   3. Check before every push:          ./mb gen && ./mb check
   4. Set up GitHub (optional):         ./mb github setup --dry-run

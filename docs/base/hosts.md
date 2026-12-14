@@ -1,6 +1,6 @@
 # Host facts
 
-What marketplace-base relies on in each host, and how sure we are. Tags:
+What open-marketplace relies on in each host, and how sure we are. Tags:
 
 - **[V]** verified by running it locally (date and version given);
 - **[D]** taken from the host's documentation, not run;

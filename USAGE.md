@@ -8,15 +8,15 @@ Add the marketplace once, then install the plugins you want (replace `<p>` with 
 
 | Host | Add the marketplace | Install a plugin |
 |---|---|---|
-| Claude Code | `claude plugin marketplace add SashaMarchuk/marketplace-base` | `claude plugin install <p>@marketplace-base` |
-| Codex | `codex plugin marketplace add SashaMarchuk/marketplace-base` | `codex plugin add <p>@marketplace-base` |
-| Claude Code, from a local clone | `claude plugin marketplace add <path-to-clone>` | `claude plugin install <p>@marketplace-base` |
-| Codex, from a local clone | `codex plugin marketplace add <path-to-clone>` | `codex plugin add <p>@marketplace-base` |
-| GitHub Copilot CLI | `copilot plugin marketplace add SashaMarchuk/marketplace-base` | `copilot plugin install <p>@marketplace-base` |
-| Antigravity | - | `agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/<plugin dir>` |
-| Gemini CLI | - | `gemini skills install https://github.com/SashaMarchuk/marketplace-base --path <plugin dir>/skills/<s>`, or `gemini extensions install <clone>/<plugin dir>` |
-| Pi | - | `pi install git:github.com/SashaMarchuk/marketplace-base` (every skill) |
-| Any agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, Kiro, ...) | - | `npx skills add SashaMarchuk/marketplace-base --skill <s>` |
+| Claude Code | `claude plugin marketplace add SashaMarchuk/open-marketplace` | `claude plugin install <p>@open-marketplace` |
+| Codex | `codex plugin marketplace add SashaMarchuk/open-marketplace` | `codex plugin add <p>@open-marketplace` |
+| Claude Code, from a local clone | `claude plugin marketplace add <path-to-clone>` | `claude plugin install <p>@open-marketplace` |
+| Codex, from a local clone | `codex plugin marketplace add <path-to-clone>` | `codex plugin add <p>@open-marketplace` |
+| GitHub Copilot CLI | `copilot plugin marketplace add SashaMarchuk/open-marketplace` | `copilot plugin install <p>@open-marketplace` |
+| Antigravity | - | `agy plugin install https://github.com/SashaMarchuk/open-marketplace/tree/main/<plugin dir>` |
+| Gemini CLI | - | `gemini skills install https://github.com/SashaMarchuk/open-marketplace --path <plugin dir>/skills/<s>`, or `gemini extensions install <clone>/<plugin dir>` |
+| Pi | - | `pi install git:github.com/SashaMarchuk/open-marketplace` (every skill) |
+| Any agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, Kiro, ...) | - | `npx skills add SashaMarchuk/open-marketplace --skill <s>` |
 | Plain skills folder | clone the repo | `./mb export skills ~/.agents/skills` (most agents) or `~/.claude/skills` (Claude Code) |
 
 A marketplace added from a local clone is read live from that folder: editing, switching branches in, or deleting the clone changes or breaks what is installed. Use the `owner/repo` form for a stable install.
@@ -32,8 +32,8 @@ Just ask. A skill fires when your request matches its description, for example "
 
 | Host | Command |
 |---|---|
-| Claude Code | `claude plugin marketplace update marketplace-base`, then `claude plugin update <p>@marketplace-base` |
-| Codex | `codex plugin marketplace upgrade` (Git marketplaces), then `codex plugin add <p>@marketplace-base` again (not yet verified; see [docs/base/hosts.md](docs/base/hosts.md)) |
+| Claude Code | `claude plugin marketplace update open-marketplace`, then `claude plugin update <p>@open-marketplace` |
+| Codex | `codex plugin marketplace upgrade` (Git marketplaces), then `codex plugin add <p>@open-marketplace` again (not yet verified; see [docs/base/hosts.md](docs/base/hosts.md)) |
 | Plain folder | `git pull`, then `./mb export skills <dir> --force` |
 
 Org and team policy is shipped inside each plugin, so you receive a policy change only when you update the plugin.
@@ -44,9 +44,9 @@ Some skills are **configurable** (marked in the catalog). They read settings fro
 
 1. skill defaults (shipped with the plugin)
 2. org policy and 3. team policy (shipped with the plugin; can lock values)
-4. project: `.marketplace-base/config.json` in your repo (commit it to share with your team)
+4. project: `.open-marketplace/config.json` in your repo (commit it to share with your team)
 5. user: your personal file (path below)
-6. project-local: `.marketplace-base/config.local.json` in your repo (gitignored, just for you, and only in this checkout: another clone of the same repo has its own)
+6. project-local: `.open-marketplace/config.local.json` in your repo (gitignored, just for you, and only in this checkout: another clone of the same repo has its own)
 
 Example user file, setting the meeting-notes sections and a shared language:
 
@@ -65,9 +65,9 @@ Exact file locations on each OS:
 | skill-defaults | `<skill-dir>/_mb/kit.json` (`defaults`) | `<skill-dir>\_mb\kit.json` (`defaults`) |
 | org | `<skill-dir>/_mb/policy/org.json` (from `policy/org.json`) | `<skill-dir>\_mb\policy\org.json` |
 | team | `<skill-dir>/_mb/policy/teams/<team>.json` | `<skill-dir>\_mb\policy\teams\<team>.json` |
-| project | `<repo>/.marketplace-base/config.json` | `<repo>\.marketplace-base\config.json` |
-| user | `$XDG_CONFIG_HOME/marketplace-base/config.json` if `XDG_CONFIG_HOME` is absolute, else `~/.config/marketplace-base/config.json` | `%APPDATA%\marketplace-base\config.json` |
-| project-local | `<repo>/.marketplace-base/config.local.json` (gitignored) | `<repo>\.marketplace-base\config.local.json` (gitignored) |
+| project | `<repo>/.open-marketplace/config.json` | `<repo>\.open-marketplace\config.json` |
+| user | `$XDG_CONFIG_HOME/open-marketplace/config.json` if `XDG_CONFIG_HOME` is absolute, else `~/.config/open-marketplace/config.json` | `%APPDATA%\open-marketplace\config.json` |
+| project-local | `<repo>/.open-marketplace/config.local.json` (gitignored) | `<repo>\.open-marketplace\config.local.json` (gitignored) |
 <!-- mb:config-locations:end -->
 
 `<repo>` is the top of your git repo (or the current directory outside git). Files in subdirectories are never read.
@@ -101,8 +101,8 @@ Without Node.js or bun, the skill follows a slower fallback (it may generate and
 
 | Host | Command |
 |---|---|
-| Claude Code | `claude plugin uninstall <p>@marketplace-base`; remove the marketplace with `claude plugin marketplace remove marketplace-base` |
-| Codex | `codex plugin remove <p>@marketplace-base`; remove the marketplace with `codex plugin marketplace remove marketplace-base` |
+| Claude Code | `claude plugin uninstall <p>@open-marketplace`; remove the marketplace with `claude plugin marketplace remove open-marketplace` |
+| Codex | `codex plugin remove <p>@open-marketplace`; remove the marketplace with `codex plugin marketplace remove open-marketplace` |
 | Plain folder | delete the skill directories you exported |
 
 Your config files are not deleted. Remove them by hand if you want.

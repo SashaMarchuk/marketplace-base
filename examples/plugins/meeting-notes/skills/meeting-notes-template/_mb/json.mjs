@@ -1,4 +1,4 @@
-// tools/kit/json.mjs: the ONLY JSON parser and canonical serializer of marketplace-base.
+// tools/kit/json.mjs: the ONLY JSON parser and canonical serializer of open-marketplace.
 //
 // This file is vendored byte-for-byte into every configurable skill (`skills/<s>/_mb/json.mjs`)
 // next to resolve.mjs. It must stay standalone: no imports at all (not even node:), so it runs

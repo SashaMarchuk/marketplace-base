@@ -218,7 +218,7 @@ async function newEvals(ctx, rest, v) {
   if (!plugin) throw ctx.fail(1, `no plugin "${p}" (run ./mb new plugin ${p})`);
   if (!listSkills(plugin.dir).includes(s)) throw ctx.fail(1, `${plugin.rel} has no skill "${s}" (run ./mb new skill ${p}/${s} "<description>")`);
   const cfg = readMarketplaceConfig(ctx.root);
-  const vars = { plugin: p, skill: s, marketplace: cfg?.name ?? 'marketplace-base' };
+  const vars = { plugin: p, skill: s, marketplace: cfg?.name ?? 'open-marketplace' };
   const cases = [['trigger', `${s}-trigger`], ['no-trigger', `${s}-no-trigger`]];
   for (const [, dirName] of cases) {
     if (exists(path.join(plugin.dir, 'evals', dirName))) throw ctx.fail(1, `${plugin.rel}/evals/${dirName} already exists`);
@@ -274,7 +274,7 @@ async function newSkill(ctx, rest, v) {
   const cfg = readMarketplaceConfig(root);
   const vars = {
     plugin: p, skill: s, title: titleOf(s), description: yamlScalar(description),
-    marketplace: cfg?.name ?? 'marketplace-base',
+    marketplace: cfg?.name ?? 'open-marketplace',
     config: configurable ? configPair() + '\n' : '',
   };
   const cases = [['trigger', `${s}-trigger`], ['no-trigger', `${s}-no-trigger`]];

@@ -1,4 +1,6 @@
-# marketplace-base
+# open-marketplace
+
+> Formerly `marketplace-base`. The repo was renamed to `open-marketplace` on 2026-12-14 (release 0.5.0). Old links, clones and `git fetch` on the old URL redirect here, so a derived marketplace keeps working. To use the new name in a derived marketplace, set `base.url` in `marketplace.config.json` to the open-marketplace URL; the next `./mb base-update` records it in `.mb-lock.json`.
 
 A base repo for building your own **agent-skill marketplace** that works in **any coding agent**: Claude Code, Codex, Copilot CLI, Antigravity, Gemini CLI, Pi, OpenCode, Cursor and every other agent that reads [Agent Skills](https://agentskills.io).
 
@@ -16,47 +18,47 @@ Install a plugin from this marketplace:
 **Claude Code**
 
 ```sh
-claude plugin marketplace add SashaMarchuk/marketplace-base
-claude plugin install changelog-entry@marketplace-base
+claude plugin marketplace add SashaMarchuk/open-marketplace
+claude plugin install changelog-entry@open-marketplace
 ```
 
 **Codex**
 
 ```sh
-codex plugin marketplace add SashaMarchuk/marketplace-base
-codex plugin add changelog-entry@marketplace-base
+codex plugin marketplace add SashaMarchuk/open-marketplace
+codex plugin add changelog-entry@open-marketplace
 ```
 
 **GitHub Copilot CLI (reads the Claude Code marketplace)**
 
 ```sh
-copilot plugin marketplace add SashaMarchuk/marketplace-base
-copilot plugin install changelog-entry@marketplace-base
+copilot plugin marketplace add SashaMarchuk/open-marketplace
+copilot plugin install changelog-entry@open-marketplace
 ```
 
 **Antigravity**
 
 ```sh
-agy plugin install https://github.com/SashaMarchuk/marketplace-base/tree/main/examples/plugins/changelog-entry
+agy plugin install https://github.com/SashaMarchuk/open-marketplace/tree/main/examples/plugins/changelog-entry
 ```
 
 **Gemini CLI**
 
 ```sh
-gemini skills install https://github.com/SashaMarchuk/marketplace-base --path examples/plugins/changelog-entry/skills/changelog-entry
+gemini skills install https://github.com/SashaMarchuk/open-marketplace --path examples/plugins/changelog-entry/skills/changelog-entry
 # or, from a clone, the whole plugin as an extension: gemini extensions install ./examples/plugins/changelog-entry
 ```
 
 **Pi (every skill of the marketplace)**
 
 ```sh
-pi install git:github.com/SashaMarchuk/marketplace-base
+pi install git:github.com/SashaMarchuk/open-marketplace
 ```
 
 **Any other agent that reads Agent Skills (OpenCode, Cursor, Amp, Goose, ...)**
 
 ```sh
-npx skills add SashaMarchuk/marketplace-base --skill changelog-entry
+npx skills add SashaMarchuk/open-marketplace --skill changelog-entry
 # or, from a clone: ./mb export skills ~/.agents/skills   (~/.claude/skills for Claude Code)
 ```
 <!-- mb:install:end -->
@@ -76,7 +78,7 @@ Then ask your agent something like "add a changelog entry for this fix". See [US
 
 ## Make your own marketplace
 
-1. Click **Use this template** on GitHub (or `gh repo create acme-skills --template SashaMarchuk/marketplace-base`, or `git clone`). After `git clone`, run `git remote rename origin base` and add your own repo as `origin`; otherwise `origin` still points at the base (see [derive-update.md](docs/base/derive-update.md#1-create-your-repo)).
+1. Click **Use this template** on GitHub (or `gh repo create acme-skills --template SashaMarchuk/open-marketplace`, or `git clone`). After `git clone`, run `git remote rename origin base` and add your own repo as `origin`; otherwise `origin` still points at the base (see [derive-update.md](docs/base/derive-update.md#1-create-your-repo)).
 2. In your new repo, run:
 
    ```sh
